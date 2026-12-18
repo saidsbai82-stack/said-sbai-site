@@ -329,7 +329,7 @@ nav.flash a.on{animation:ul .6s .1s both}
 @keyframes ul{from{border-bottom-color:transparent}}
 @media(max-width:760px){nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){nav,nav.flash,nav.flash a.on{animation:none!important;transition:none!important}}
-</style></head><body><nav><a class="brand" href="../index.html#home"><span class="lk"><b>SAID SBAI</b><i></i><em>PROFESOR PLACM</em></span></a><a href="../index.html#home"><span data-i="nav_home">الرئيسية</span><small class="es" dir="auto" data-s="nav_home">Inicio</small></a><a href="../index.html#arabic"><span data-i="nav_arabic">اللغة العربية</span><small class="es" dir="auto" data-s="nav_arabic">Lengua árabe</small></a><a href="../index.html#culture"><span data-i="nav_culture">الثقافة</span><small class="es" dir="auto" data-s="nav_culture">Cultura</small></a><a href="../index.html#activities"><span data-i="nav_activities">الأنشطة التربوية</span><small class="es" dir="auto" data-s="nav_activities">Actividades</small></a><a href="../index.html#games"><span data-i="nav_games">الألعاب التعليمية</span><small class="es" dir="auto" data-s="nav_games">Juegos</small></a><a href="../index.html#about"><span data-i="nav_about">نبذة عنا</span><small class="es" dir="auto" data-s="nav_about">Quiénes somos</small></a><a href="../index.html#contact"><span data-i="nav_contact">تواصل معنا</span><small class="es" dir="auto" data-s="nav_contact">Contacto</small></a></nav>
+</style><style id="ui2">.hero::before{display:none!important}.gc .gem{}</style></head><body><nav><a class="brand" href="../index.html#home"><span class="lk"><b>SAID SBAI</b><i></i><em>PROFESOR PLACM</em></span></a><a href="../index.html#home"><span data-i="nav_home">الرئيسية</span><small class="es" dir="auto" data-s="nav_home">Inicio</small></a><a href="../index.html#arabic"><span data-i="nav_arabic">اللغة العربية</span><small class="es" dir="auto" data-s="nav_arabic">Lengua árabe</small></a><a href="../index.html#culture"><span data-i="nav_culture">الثقافة</span><small class="es" dir="auto" data-s="nav_culture">Cultura</small></a><a href="../index.html#activities"><span data-i="nav_activities">الأنشطة التربوية</span><small class="es" dir="auto" data-s="nav_activities">Actividades</small></a><a href="../index.html#games"><span data-i="nav_games">الألعاب التعليمية</span><small class="es" dir="auto" data-s="nav_games">Juegos</small></a><a href="../index.html#about"><span data-i="nav_about">نبذة عنا</span><small class="es" dir="auto" data-s="nav_about">Quiénes somos</small></a><a href="../index.html#contact"><span data-i="nav_contact">تواصل معنا</span><small class="es" dir="auto" data-s="nav_contact">Contacto</small></a></nav>
 <section id="p-brotes"><div class="hero"><h1><img class="ch" src="content/characters/yamin-head.webp" alt=""><span id="ttl">براعم</span><img class="ch" src="content/characters/salma-head.webp" alt=""><small class="es" id="ttl2" dir="auto"></small></h1></div>
 <div id="nav" class="tabs" role="tablist"></div>
 <main id="app">جارٍ التحميل…</main></section>
@@ -395,7 +395,7 @@ function sentenceList(){
 
 Promise.all([...['letters','stories','sentences'].map(n=>fetch(`content/${n}.json`).then(r=>r.json())),
   fetch('content/sounds/manifest.json').then(r=>r.json()).catch(()=>({}))])
- .then(([a,b,c,m])=>{L=a;S=b;T=c;M=m;go(window.START||'letters')})
+ .then(([a,b,c,m])=>{L=a;S=b;T=c;M=m;go(window.START||'letters');window.AFTER&&window.AFTER()})
  .catch(()=>{app.innerHTML='<div class="err">تعذّر تحميل المحتوى. افتح الصفحة عبر خادم ويب (مثل GitHub Pages) وليس بالنقر المزدوج على الملف.</div>'});
 nav();
 </script>
@@ -405,10 +405,10 @@ nav();
 var SEC={arabic:['letters','stories','sentences'],games:['games']}[t];
 if(SEC){Object.keys(TABS).forEach(function(k){if(SEC.indexOf(k)<0)delete TABS[k]});
 window.START=SEC.indexOf(s)>=0?s:SEC[0];
-var ar=t=='arabic';
-document.getElementById('ttl').textContent=ar?'اللغة العربية':'ألعاب براعم';
-document.getElementById('ttl2').textContent=ar?'Lengua árabe':'Juegos Brotes';
-document.title=ar?'براعم – اللغة العربية':'ألعاب براعم';
+var ar=t=='arabic';var g=q.get('g');if(t=='games'&&GAMES.some(function(x){return x[0]==g}))window.AFTER=function(){play(g,0,0)};
+document.getElementById('ttl').textContent=ar?'اللغة العربية':'الألعاب التعليمية';
+document.getElementById('ttl2').textContent=ar?'Lengua árabe':'Juegos';
+document.title=ar?'براعم – اللغة العربية':'الألعاب التعليمية';
 document.querySelectorAll('nav a').forEach(function(a){a.className=a.hash==(ar?'#arabic':'#games')?'on':''});
 if(SEC.length<2)document.getElementById('nav').style.display='none';
 nav();}
