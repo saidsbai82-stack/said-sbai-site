@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f5c63">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<title>براعم – BROTES</title>
+<style>
+:root{--bg:#fbf5e6;--card:#fffdf7;--ink:#17323a;--pri:#0f5c63;--pri2:#0a3f47;--acc:#c9a24a;--acc2:#e6c878;--soft:#e6f1ef;--ok:#1f8a5b;--bad:#c0463a;--sh:0 6px 18px #0a3f4722;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.2'%3E%3Crect x='16' y='16' width='48' height='48'/%3E%3Crect x='16' y='16' width='48' height='48' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root{--bg:#0b2a30;--card:#12373e;--ink:#f6efdc;--pri:#7fd1c8;--pri2:#0a3f47;--soft:#184650;--sh:0 6px 18px #0006}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-50%;background:var(--star);opacity:.13;z-index:-1;animation:drift 120s linear infinite}
+@keyframes drift{to{transform:rotate(360deg)}}
+#bar{position:fixed;top:0;inset-inline:0;height:4px;z-index:20;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:right;transform:scaleX(0)}
+header{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 16px 10px;font-family:"Amiri","Cairo",serif;font-size:2.4rem;font-weight:700;color:#fff;background:linear-gradient(160deg,var(--pri),var(--pri2));position:relative;border-bottom:3px solid var(--acc)}
+header::after{content:"";position:absolute;inset:0;background:var(--star);opacity:.18;pointer-events:none}
+header span{position:relative;text-shadow:0 2px 0 #0004;letter-spacing:.03em}
+header img{width:56px;height:56px;object-fit:contain;position:relative;animation:bob 3.5s ease-in-out infinite}
+header img:last-child{animation-delay:-1.7s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+nav{display:flex;gap:8px;padding:10px 12px;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);z-index:5;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 0 var(--acc)}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;padding:9px 16px;border:2px solid transparent;border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--sh);transition:transform .2s,background .25s,color .25s}
+nav button:hover{transform:translateY(-2px);border-color:var(--acc)}
+nav button.on{background:linear-gradient(160deg,var(--pri),var(--pri2));color:#fff;border-color:var(--acc)}
+main{max-width:760px;margin:0 auto;padding:14px}
+.rv{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*45ms)}
+.rv.in{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px}
+.tile{aspect-ratio:1;border:2px solid var(--acc);border-radius:20px;background:var(--card);color:var(--pri);font:inherit;font-size:2rem;font-weight:800;box-shadow:var(--sh);cursor:pointer;transition:transform .2s,background .25s,color .25s}
+.tile:hover{transform:translateY(-4px) rotate(-2deg);background:var(--pri);color:#fff}
+.tile:active,.pill:active,.word:active,nav button:active{transform:scale(.93)}
+.card{background:var(--card);border-radius:26px;padding:18px;box-shadow:var(--sh);margin-bottom:16px;border:1px solid #c9a24a55;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:linear-gradient(90deg,var(--acc),var(--pri),var(--acc))}
+.c{text-align:center}
+.big{font-family:"Amiri","Cairo",serif;font-size:7.5rem;line-height:1.3;color:var(--pri);font-weight:700;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+.pill{border:0;border-radius:999px;padding:10px 20px;background:linear-gradient(160deg,var(--acc2),var(--acc));color:#3b2a05;font:inherit;font-weight:800;margin:4px;cursor:pointer;box-shadow:0 4px 0 #9c7a2a;transition:transform .15s,box-shadow .15s,filter .2s}
+.pill:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-2px)}
+.pill:active:not(:disabled){box-shadow:0 1px 0 #9c7a2a;transform:translateY(3px)}
+.pill:disabled{opacity:.4;cursor:default}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.word{border:2px solid transparent;border-radius:20px;background:var(--soft);color:var(--ink);padding:12px;font:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:1.2rem;cursor:pointer;transition:transform .2s,border-color .2s}
+.word:hover{transform:translateY(-4px);border-color:var(--acc)}
+.word img{width:100%;max-height:110px;object-fit:contain}
+.word span{font-size:3rem}
+.scard{display:flex;gap:14px;align-items:center;width:100%;text-align:start;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer}
+.scard img{width:88px;height:88px;object-fit:cover;border-radius:18px;border:2px solid var(--acc);transition:transform .3s}
+.scard:hover img{transform:scale(1.06) rotate(-2deg)}
+.scard p{margin:2px 0;font-size:.9rem;opacity:.8}
+.frame{width:100%;max-height:60vh;object-fit:contain;border-radius:18px;cursor:pointer;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:scale(.97)}}
+.dots{display:flex;gap:7px;justify-content:center;margin:10px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#8886;transition:all .3s}
+.dots i.on{background:var(--acc);width:26px;border-radius:6px}
+.txt{font-size:1.6rem;line-height:2;margin:6px 0}
+.sent{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;font:inherit;font-size:1.4rem;color:var(--ink);cursor:pointer;text-align:start}
+.sent b{font-size:2rem}
+.err{padding:20px;text-align:center;color:var(--bad)}
+.opt{display:block;width:100%;margin:8px 0}.card .opt{display:inline-block;width:auto;min-width:84px}.fb{min-height:1.5em;font-weight:700}
+h2,h3{color:var(--pri)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media(max-width:480px){header{font-size:1.9rem}header img{width:44px;height:44px}.big{font-size:5.5rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.back{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);z-index:2;color:#fff;text-decoration:none;font-size:.95rem;font-weight:700;background:#0004;border:1px solid var(--acc);border-radius:999px;padding:6px 14px;transition:background .2s}.back:hover{background:#0007}@media(max-width:480px){.back{font-size:.8rem;padding:5px 10px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><a class="back" id="back" href="../index.html">→ الموقع</a><img src="content/characters/yamin-head.webp" alt=""><span>براعم</span><img src="content/characters/salma-head.webp" alt=""></header>
+<nav id="nav" aria-label="الأقسام"></nav>
+<main id="app">جارٍ التحميل…</main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/"/g,'&quot;');
+const strip=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,'');
+const TABS={letters:'الحروف',stories:'القصص',sentences:'الجمل'};
+const ROUTES={letters:()=>lettersGrid(),stories:()=>storyList(),sentences:()=>sentenceList()};
+let L=[],S=[],T=[],M={},tab='letters',audio;
+
+function tts(t,l){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l||'ar';u.rate=.8;speechSynthesis.speak(u)}
+function say(t,l){
+  if(audio)audio.pause();
+  speechSynthesis.cancel();
+  const f=M[t];
+  if(!f)return tts(t,l);
+  audio=new Audio('content/sounds/'+f);
+  audio.onerror=()=>tts(t,l);
+  audio.play().catch(()=>tts(t,l));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.lang)});
+
+function nav(){$('#nav').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${v}</button>`).join('')}
+function go(k){tab=k;nav();ROUTES[k]()}
+
+function lettersGrid(){
+  app.innerHTML=`<div class="grid">${L.map((l,i)=>`<button class="tile" onclick="letter(${i})">${l.char}</button>`).join('')}</div>`;
+}
+function letter(i){
+  const l=L[i];
+  app.innerHTML=`<div class="card c"><div class="big">${l.char}</div><h2>${l.name}</h2>
+    <button class="pill" data-say="${esc(l.name)}">🔊 الاسم</button>
+    <button class="pill" data-say="${esc(l.sound)}">🔊 الصوت ${l.sound}</button></div>
+    <div class="words">${l.words.map(w=>`<button class="word" data-say="${esc(w.word)}">
+      <img src="content/pictures/words/${strip(w.word)}.webp" alt="" onerror="this.outerHTML='<span>${w.emoji}</span>'"><b>${w.word}</b></button>`).join('')}</div>
+    <div class="row"><button class="pill" ${i?'':'disabled'} onclick="letter(${i-1})">▶ السابق</button>
+    <button class="pill" onclick="go('letters')">☰ الحروف</button>
+    <button class="pill" ${i<L.length-1?'':'disabled'} onclick="letter(${i+1})">التالي ◀</button></div>`;
+  say(l.name);
+}
+
+function storyList(){
+  app.innerHTML=S.map((s,i)=>`<div class="card"><button class="scard" onclick="story(${i})">
+    <img src="content/${s.coverImage}" alt=""><div><h3>${s.cover} ${s.title}</h3><p>${s.description}</p><p>${s.age}</p></div></button></div>`).join('');
+}
+function story(i,p=0,f=0){
+  const s=S[i],g=s.pages[p],n=g.frames.length,last=p==s.pages.length-1;
+  f%=n;
+  app.innerHTML=`<div class="card c"><h3>${s.title}</h3>
+    <img class="frame" src="content/${g.frames[f]}" alt="${g.scene}">
+    <div class="dots">${g.frames.map((_,k)=>`<i class="${k==f?'on':''}"></i>`).join('')}</div>
+    <p class="txt">${g.text}</p><button class="pill" data-say="${esc(g.text)}">🔊 اقرأ لي</button></div>
+    <div class="row"><button class="pill" ${p?'':'disabled'} onclick="story(${i},${p-1})">▶ السابق</button>
+    <span>${p+1} / ${s.pages.length}</span>
+    <button class="pill" onclick="${last?"go('stories')":`story(${i},${p+1})`}">${last?'✓ النهاية':'التالي ◀'}</button></div>`;
+  $('.frame').onclick=()=>story(i,p,f+1);
+}
+
+function sentenceList(){
+  app.innerHTML=T.map(t=>`<div class="card"><button class="sent" data-say="${esc(t.text)}"><b>${t.emoji}</b><span>${t.text}</span></button></div>`).join('');
+}
+
+Promise.all([...['letters','stories','sentences'].map(n=>fetch(`content/${n}.json`).then(r=>r.json())),
+  fetch('content/sounds/manifest.json').then(r=>r.json()).catch(()=>({}))])
+ .then(([a,b,c,m])=>{L=a;S=b;T=c;M=m;go(window.START||'letters')})
+ .catch(()=>{app.innerHTML='<div class="err">تعذّر تحميل المحتوى. افتح الصفحة عبر خادم ويب (مثل GitHub Pages) وليس بالنقر المزدوج على الملف.</div>'});
+nav();
+</script>
+<script src="modules.js"></script>
+<script>
+(function(){var q=new URLSearchParams(location.search),t=q.get('t'),s=q.get('s');
+var SEC={arabic:['letters','stories','sentences'],games:['games']}[t];
+if(SEC){Object.keys(TABS).forEach(function(k){if(SEC.indexOf(k)<0)delete TABS[k]});
+window.START=SEC.indexOf(s)>=0?s:SEC[0];
+document.getElementById('back').href='../index.html#'+t;
+document.title=(t=='games'?'ألعاب براعم':'براعم – اللغة العربية');
+if(SEC.length<2)document.getElementById('nav').style.display='none';
+nav();}})();
+</script>
+<script>
+/* حركات الظهور وشريط التقدم — لا تغيّر منطق التطبيق */
+(()=>{const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
+const tag=()=>document.querySelectorAll('#app .card:not(.rv),#app .tile:not(.rv),#app .word:not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--i',Math.min(i%14,14));io?io.observe(el):el.classList.add('in')});
+new MutationObserver(tag).observe(document.getElementById('app'),{childList:true,subtree:true});tag();
+const bar=document.getElementById('bar');addEventListener('scroll',()=>{const d=document.documentElement;bar.style.transform='scaleX('+(d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight))+')'},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('nav button'))scrollTo({top:0,behavior:'smooth'})});})();
+</script>
+</body>
+</html>
