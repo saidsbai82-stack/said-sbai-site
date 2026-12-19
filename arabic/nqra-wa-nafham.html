@@ -285,6 +285,12 @@ body::before{background:#fff}
 .chip{box-shadow:0 2px 6px rgba(22,57,95,.10)!important}
 .seg{box-shadow:inset 0 0 0 3px #e0e8e6}.seg.done{background:#1fa5a6}.seg.cur{background:#cda545}
 .opt{border-radius:16px}
+
+.lvbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.lvbar button{min-height:2.4rem;padding:.2rem 1.1rem;border:1px solid #ecdcb5;border-radius:999px;background:#fff;color:#1d354d;font:600 .95rem/1.2 var(--ui);cursor:pointer}
+.lvbar button.on{background:#1fa5a6;border-color:#1fa5a6;color:#fff}
+.lvtag{position:absolute;top:8px;inset-inline-start:8px;padding:.1rem .7rem;border-radius:999px;background:#fff;color:#1d354d;font:700 .78rem/1.5 var(--ui);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.lcard{position:relative}
 </style></head>
 <body data-sbn-manual>
 
@@ -988,4 +994,21 @@ addEventListener('hashchange',function(){inner=true;crumbs()});
 crumbs();
 })();
 </script>
-</body></html>
+<script>
+/* تصنيف النصوص حسب المستوى (حسب طول النص) + تصفية */
+(function(){
+var names=['مبتدئ','متوسط','متقدم'],lvl={},flt=-1;
+var order=LESSONS.map(function(l,i){return {id:l.id,i:i,n:l.text.replace(/[\u064B-\u065F\u0670]/g,'').trim().split(/\s+/).length}}).sort(function(a,b){return a.n-b.n||a.i-b.i});
+var per=Math.ceil(order.length/3);order.forEach(function(o,r){lvl[o.id]=Math.min(2,Math.floor(r/per))});
+function apply(){document.querySelectorAll('.lcard[data-lv]').forEach(function(c){c.style.display=(flt<0||+c.dataset.lv===flt)?'':'none'});
+ document.querySelectorAll('.lvbar button').forEach(function(b){b.classList.toggle('on',+b.dataset.f===flt)})}
+function decorate(){var g=document.querySelector('.grid');if(!g||g.dataset.lvd)return;var cards=g.querySelectorAll('.lcard');if(!cards.length)return;g.dataset.lvd=1;
+ cards.forEach(function(c){var m=/#lesson-(.+)$/.exec(c.getAttribute('href')||'');if(!m)return;var l=lvl[m[1]];c.dataset.lv=l;
+  var t=document.createElement('span');t.className='lvtag';t.textContent=names[l];c.appendChild(t)});
+ var bar=document.createElement('div');bar.className='lvbar';bar.setAttribute('role','group');bar.setAttribute('aria-label','المستوى');
+ bar.innerHTML='<button data-f="-1">الكل</button>'+names.map(function(n,i){return '<button data-f="'+i+'">'+n+'</button>'}).join('');
+ bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;flt=+b.dataset.f;apply()});
+ g.parentNode.insertBefore(bar,g);apply()}
+new MutationObserver(decorate).observe(document.getElementById('app'),{childList:true,subtree:true});decorate();
+})();
+</script></body></html>
