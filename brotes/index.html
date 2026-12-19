@@ -340,7 +340,7 @@ main{padding-top:14px}
 #app{padding-top:.9rem}
 .tabs{padding-top:.8rem}
 @media(max-width:760px){.hero .ch{width:2.4rem;height:2.4rem}}
-</style></head><body><nav><a class="brand" href="../index.html#home"><span class="lk"><b>SAID SBAI</b><i></i><em>PROFESOR PLACM</em></span></a><a href="../index.html#home"><span data-i="nav_home">الرئيسية</span><small class="es" dir="auto" data-s="nav_home">Inicio</small></a><a href="../index.html#arabic"><span data-i="nav_arabic">اللغة العربية</span><small class="es" dir="auto" data-s="nav_arabic">Lengua árabe</small></a><a href="../index.html#culture"><span data-i="nav_culture">الثقافة</span><small class="es" dir="auto" data-s="nav_culture">Cultura</small></a><a href="../index.html#activities"><span data-i="nav_activities">الأنشطة التربوية</span><small class="es" dir="auto" data-s="nav_activities">Actividades</small></a><a href="../index.html#games"><span data-i="nav_games">الألعاب التعليمية</span><small class="es" dir="auto" data-s="nav_games">Juegos</small></a><a href="../index.html#about"><span data-i="nav_about">نبذة عنا</span><small class="es" dir="auto" data-s="nav_about">Quiénes somos</small></a><a href="../index.html#contact"><span data-i="nav_contact">تواصل معنا</span><small class="es" dir="auto" data-s="nav_contact">Contacto</small></a></nav>
+</style><link rel="stylesheet" href="../shared/sbnav.css"><script src="../shared/sbnav.js"></script></head><body data-sbn-manual><nav><a class="brand" href="../index.html#home"><span class="lk"><b>SAID SBAI</b><i></i><em>PROFESOR PLACM</em></span></a><a href="../index.html#home"><span data-i="nav_home">الرئيسية</span><small class="es" dir="auto" data-s="nav_home">Inicio</small></a><a href="../index.html#arabic"><span data-i="nav_arabic">اللغة العربية</span><small class="es" dir="auto" data-s="nav_arabic">Lengua árabe</small></a><a href="../index.html#culture"><span data-i="nav_culture">الثقافة</span><small class="es" dir="auto" data-s="nav_culture">Cultura</small></a><a href="../index.html#activities"><span data-i="nav_activities">الأنشطة التربوية</span><small class="es" dir="auto" data-s="nav_activities">Actividades</small></a><a href="../index.html#games"><span data-i="nav_games">الألعاب التعليمية</span><small class="es" dir="auto" data-s="nav_games">Juegos</small></a><a href="../index.html#about"><span data-i="nav_about">نبذة عنا</span><small class="es" dir="auto" data-s="nav_about">Quiénes somos</small></a><a href="../index.html#contact"><span data-i="nav_contact">تواصل معنا</span><small class="es" dir="auto" data-s="nav_contact">Contacto</small></a></nav>
 <section id="p-brotes"><div class="hero"><h1><img class="ch" src="content/characters/yamin-head.webp" alt=""><span id="ttl">براعم</span><img class="ch" src="content/characters/salma-head.webp" alt=""><small class="es" id="ttl2" dir="auto"></small></h1></div>
 <div id="nav" class="tabs" role="tablist"></div>
 <main id="app">جارٍ التحميل…</main></section>
@@ -427,4 +427,31 @@ var io='IntersectionObserver'in window?new IntersectionObserver(function(es){es.
 function tag(){document.querySelectorAll('#app .card:not(.rv),#app .tile:not(.rv),#app .word:not(.rv)').forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--i',Math.min(i%14,14));io?io.observe(el):el.classList.add('in')})}
 new MutationObserver(tag).observe(document.getElementById('app'),{childList:true,subtree:true});tag();})();
 </script><script>(function(){var n=document.querySelector('nav');if(!n)return;function tone(always){var k=(location.hash.slice(1)||'home').split('-')[0];var ins=always||k!=='home';n.classList.remove('flash');void n.offsetWidth;n.classList.toggle('insec',ins);if(ins)n.classList.add('flash');var on=n.querySelector('a.on');if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
-window.__navTone=tone;})();</script><script>window.__navTone&&window.__navTone(true)</script></body></html>
+window.__navTone=tone;})();</script><script>window.__navTone&&window.__navTone(true)</script><script>
+/* navigation context for the lessons/games SPA: breadcrumbs, back/forward, fullscreen */
+(function(){
+if(!window.SBNav)return;
+var q=new URLSearchParams(location.search),sec=q.get('t')=='games'?'games':'arabic',host=document.getElementById('p-brotes');
+var cur={label:null},n=0,first=true,lock=false,pos={};
+function spaBack(){if(n>0)history.back();else SBNav.back('../index.html#'+sec)}
+var strip=SBNav.mountStrip({host:host,target:host,onBack:spaBack});
+function crumbs(){var it=SBNav.trail(sec);
+ if(sec=='arabic'&&TABS[tab])it.push({t:TABS[tab],fn:function(){go(tab)}});
+ if(cur.label)it.push({t:cur.label});
+ strip.setCrumbs(it)}
+function rec(s){if(lock)return;if(first){first=false;n=0;s.n=0;history.replaceState(s,'')}else{pos[n]=window.scrollY;n++;s.n=n;history.pushState(s,'')}}
+function gname(k){var g=GAMES.filter(function(x){return x[0]==k})[0];return g?g[2]:null}
+var _go=go,_letter=letter,_story=story,_play=play;
+go=function(k){_go(k);cur.label=null;rec({t:'go',k:k});crumbs()};
+letter=function(i){_letter(i);cur.label=L[i].char;rec({t:'letter',i:i});crumbs();window.scrollTo(0,0)};
+story=function(i,p,f){_story(i,p,f);cur.label=S[i].title;if(!f)rec({t:'story',i:i,p:p||0});crumbs()};
+play=function(k,r,s){_play(k,r,s);cur.label=gname(k);if(!r&&!s)rec({t:'play',k:k});crumbs()};
+addEventListener('popstate',function(e){var s=e.state;if(!s||typeof s.n!=='number')return;lock=true;
+ try{if(s.t=='go'){_go(s.k);cur.label=null}
+ else if(s.t=='letter'){_go('letters');_letter(s.i);cur.label=L[s.i].char}
+ else if(s.t=='story'){_go('stories');_story(s.i,s.p,0);cur.label=S[s.i].title}
+ else if(s.t=='play'){_go('games');_play(s.k,0,0);cur.label=gname(s.k)}}finally{lock=false}
+ n=s.n;crumbs();setTimeout(function(){window.scrollTo(0,pos[n]||0)},30)});
+crumbs();
+})();
+</script></body></html>

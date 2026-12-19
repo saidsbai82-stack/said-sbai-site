@@ -373,7 +373,7 @@ button.op:disabled{color:var(--color-heading)}
 .btn:focus-visible,.op:focus-visible,.gb:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}
 .hd,.sub{font-family:var(--font-sans)}
 
-</style></head><body><div id="occ" hidden></div><div class="gw" id="gw" role="dialog" aria-modal="true" aria-label="قراصنة اللغة العربية">
+</style><link rel="stylesheet" href="../shared/sbnav.css"><script src="../shared/sbnav.js"></script></head><body><div id="occ" hidden></div><div class="gw" id="gw" role="dialog" aria-modal="true" aria-label="قراصنة اللغة العربية">
 <div class="gwf">
 <div class="gwbar"><b>🏴‍☠️ قراصنة اللغة العربية</b><button class="gwb fsb" onclick="fs()" aria-label="ملء الشاشة">⛶</button><button class="gwb" id="gwx" onclick="closeGame()">✕ العودة إلى الموقع</button></div>
 <div class="gwbody">
@@ -972,4 +972,4 @@ function initSite(){if(S.v!==2){resetProg();S.v=2;sv()}
 if(!fsOK()){const b=document.querySelector('.gwbar .fsb');if(b)b.hidden=true}
 occ()}
 initSite();
-</script><script>function closeGame(){try{if(inFS())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}location.href="../index.html#games"}openGame();</script></body></html>
+</script><script>function closeGame(){try{if(inFS())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}SBNav.back("../index.html#games")}openGame();</script></body></html>
