@@ -91,7 +91,7 @@ Object.assign(ROUTES,{fr:()=>langMod('fr'),es:()=>langMod('es'),en:()=>langMod('
 /* الألعاب */
 const GAMES=[['rec','🔤','تعرّف على الحرف'],['img','🖼️','حرف الصورة'],['lis','🎧','استمع واختر'],['wb','🧩','تركيب الكلمة'],['syl','🔗','دمج المقاطع'],['mis','❓','الحرف الناقص'],['ord','📝','ترتيب الجملة'],['mem','🧠','بطاقات الذاكرة'],['hid','🔍','الحرف المخبأ']];
 function games(){
-  app.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${GAMES.map(g=>`<button class="tile" style="aspect-ratio:auto;padding:16px;font-size:1.1rem;color:var(--ink)" onclick="play('${g[0]}',0,0)"><div style="font-size:2.4rem">${g[1]}</div>${g[2]}</button>`).join('')}</div>`;
+  app.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${GAMES.map(g=>`<button class="tile" style="aspect-ratio:auto;padding:16px;font-size:1.1rem;color:var(--ink)" onclick="play('${g[0]}',0,0)"><div style="font-size:2.4rem"><img src="content/games/${g[0]}.webp" alt="" style="width:100%;max-width:120px;aspect-ratio:1;object-fit:contain;border-radius:22px;display:block;margin:0 auto" onerror="this.outerHTML='${g[1]}'"></div>${g[2]}</button>`).join('')}</div>`;
 }
 const pick=(c,pool,n=4)=>shuf([c,...shuf([...new Set(pool)].filter(x=>x!=c)).slice(0,n-1)]);
 const cl=x=>x.match(/[^\u064B-\u0652\u0670][\u064B-\u0652\u0670]*/g)||[];
