@@ -340,7 +340,8 @@ main{padding-top:14px}
 #app{padding-top:.9rem}
 .tabs{padding-top:.8rem}
 @media(max-width:760px){.hero .ch{width:2.4rem;height:2.4rem}}
-</style><link rel="stylesheet" href="../shared/sbnav.css"><script src="../shared/sbnav.js"></script><style>.lv{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;padding:1rem 1rem 0;max-width:67.5rem;margin:0 auto}
+</style><link rel="stylesheet" href="../shared/sbnav.css"><script src="../shared/sbnav.js"></script><style>@font-face{font-family:"Noto Naskh Arabic";src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+.lv{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;padding:1rem 1rem 0;max-width:67.5rem;margin:0 auto}
 .lv button{padding:.55rem 1.1rem;border:1px solid var(--color-border);border-bottom:3px solid var(--color-gold-200);border-radius:var(--radius-md);background:#fff;color:var(--color-heading);font:var(--fw-medium) .95rem/1.2 var(--font-sans);cursor:pointer;box-shadow:var(--shadow-tile);transition:transform .2s,background .2s}
 .lv button:hover{transform:translateY(-2px);border-color:var(--color-gold-500)}
 .lv button.on{background:var(--color-teal-500);border-color:var(--color-teal-500);color:#fff;font-weight:var(--fw-bold)}
@@ -404,7 +405,7 @@ var strip=SBNav.mountStrip({host:host,target:host,onBack:function(){if(inner)his
 function crumbs(){var it=SBNav.trail('arabic');it.push({t:'الكتابة',fn:function(){location.hash='#board'}});it.push({t:tab=='board'?'سبورة الكتابة':'الإملاء الصوتي'});strip.setCrumbs(it)}
 /* ================= السبورة ================= */
 var B={k:AL[0].k,form:0,mode:'trace',color:'#1d354d',size:7,erase:false,undo:[],anim:0};
-var FONT='"IBM Plex Sans Arabic","Tajawal","Amiri",sans-serif';
+var FONT='"Noto Naskh Arabic","Amiri","Scheherazade New","Traditional Arabic",serif';
 var COLORS=['#1d354d','#1fa5a6','#cda545','#c0463a'];
 function formText(L,f){var c=L.c==='أ'?'ا':L.c,nj=NJ.indexOf(c)>=0;return [c,nj?null:c+Z,nj?null:Z+c+Z,Z+c][f]}
 var SVG=function(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
@@ -415,11 +416,11 @@ function board(){
  var forms=['منفصل','أول','وسط','آخر'].map(function(n,i){var ok=formText(L,i)!==null;return '<button class="mini '+(B.form==i?'on':'')+'" data-f="'+i+'"'+(ok?'':' disabled')+'>'+n+'</button>'}).join('');
  var modes=[['model','نموذج'],['trace','تتبّع'],['free','حرّ']].map(function(m){return '<button class="mini '+(B.mode==m[0]?'on':'')+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join('');
  var colors=COLORS.map(function(c){return '<button class="ib'+(!B.erase&&B.color==c?' on':'')+'" data-c="'+c+'" aria-label="لون" title="لون"><span class="cd" style="background:'+c+'"></span></button>'}).join('');
- var sizes=[[4,3],[7,5],[12,7.5]].map(function(s,i){return '<button class="ib'+(B.size==s[0]?' on':'')+'" data-s="'+s[0]+'" aria-label="سمك القلم" title="سمك القلم">'+dotI(s[1])+'</button>'}).join('');
+ var sizes=[[2,1.5],[4,2.6],[7,4],[11,5.8],[16,7.8]].map(function(s,i){return '<button class="ib'+(B.size==s[0]?' on':'')+'" data-s="'+s[0]+'" aria-label="سمك القلم" title="سمك القلم">'+dotI(s[1])+'</button>'}).join('');
  var tool=function(t,svg,lb,on,cls){return '<button class="ib'+(on?' on':'')+(cls?' '+cls:'')+'" data-t="'+t+'" aria-label="'+lb+'" title="'+lb+'">'+svg+'</button>'};
  app.innerHTML='<div class="chips">'+AL.map(function(x){return '<button data-k="'+x.k+'" class="'+(x.k==B.k?'on':'')+'">'+x.c+'</button>'}).join('')+'</div>'+
  '<div class="card" style="padding:.7rem"><div class="tb sm"><span class="sub">الشكل:</span>'+forms+'<span class="sub" style="margin-inline-start:auto">الخلفية:</span>'+modes+'</div>'+
- '<div class="bwrap"><div class="bd" id="bd"><canvas id="mod"></canvas><canvas id="ink"></canvas><div class="dir"><span>ابدأ من هنا ●</span><span>اتجاه الكتابة ⟵ من اليمين إلى اليسار، أو من الأعلى إلى الأسفل</span></div></div>'+
+ '<div class="bwrap"><div class="bd" id="bd"><canvas id="mod"></canvas><canvas id="ink"></canvas><div class="dir"><span></span><span>اتجاه الكتابة ⟵ من اليمين إلى اليسار، أو من الأعلى إلى الأسفل</span></div></div>'+
  '<div class="rail" role="toolbar" aria-label="أدوات الكتابة">'+colors+sizes+tool('erase',IC.eraser,'ممحاة',B.erase)+tool('undo',IC.undo,'تراجع')+tool('clear',IC.trash,'مسح الكل')+tool('listen',IC.sound,'استمع إلى '+L.n)+tool('watch',IC.play,'شاهد كيف يُكتب الحرف',false,'go')+'</div></div></div>';
  setup()}
 var mc,ic,mx,ix,dpr;
@@ -539,16 +540,12 @@ function watch(){
  function render(){
   drawModel(null,true);
   tg.globalCompositeOperation='source-over';tg.clearRect(0,0,w,h);tg.drawImage(glyph,0,0);tg.globalCompositeOperation='destination-in';tg.drawImage(mask,0,0);mx.drawImage(tmp,0,0);
-  /* علامات البداية */
-  var multi=segs.filter(function(q){return q.t=='s'}).length>1;segs.forEach(function(s,i){if(s.t!='s')return;var st=s.pts[0];mx.fillStyle='#1f8a5b';mx.beginPath();mx.arc(st[0],st[1],8*dpr,0,7);mx.fill();
-   mx.fillStyle='#fff';mx.font='700 '+11*dpr+'px sans-serif';mx.textAlign='center';mx.textBaseline='middle';if(multi)mx.fillText(String(s.n),st[0],st[1]+.5*dpr)});
-  if(done||si>=segs.length||(segs[si]&&segs[si].t=='d')||si>0){segs.forEach(function(s,i){if(s.t!='s'||!(done||i<si))return;var e=s.pts[s.pts.length-1];mx.fillStyle='#c0463a';mx.fillRect(e[0]-6*dpr,e[1]-6*dpr,12*dpr,12*dpr)})}
   if(tipPos&&!done){mx.save();mx.font=(34*dpr)+'px sans-serif';mx.textAlign='left';mx.textBaseline='bottom';mx.fillText('✏️',tipPos[0]-3*dpr,tipPos[1]+3*dpr);mx.restore()}}
  var t0=null;
  (function frame(ts){if(tk!=B.anim)return;if(t0==null)t0=ts;var dt=Math.min(50,ts-t0);t0=ts;
   if(!done){
    if(wait>0){wait-=dt}
-   else if(si>=segs.length){done=true;hold=1700}
+   else if(si>=segs.length){done=true;hold=3500;mk.globalCompositeOperation='source-over';mk.fillStyle='#000';mk.fillRect(0,0,w,h)}
    else{var s=segs[si];
     if(s.t=='s'){var nd=Math.min(s.total,dist+V*dt);mk.fillStyle='#000';for(var q=dist;q<=nd;q+=Math.max(1,R*.35)){var p=at(s,q);disc(p[0],p[1],R)}var p2=at(s,nd);disc(p2[0],p2[1],R);tipPos=p2;dist=nd;
      if(dist>=s.total){si++;dist=0;wait=PAUSE}}
@@ -622,6 +619,6 @@ document.addEventListener('change',function(e){if(e.target.id=='dk'){D.k=e.targe
 addEventListener('hashchange',function(){inner=true;route()});
 var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(tab=='board'&&$('#bd')){var im=ix&&ix.getImageData(0,0,ic.width,ic.height);var oldW=ic.width;setup()}},250)});
 window.__wr={skeletonPaths:skeletonPaths,AL:AL,formText:formText,B:B,mcSize:function(){return [mc.width,mc.height]}};
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(route);
+(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 64px "Noto Naskh Arabic"','ابت'),document.fonts.ready]):Promise.resolve()).catch(function(){}).then(route);
 })();
 </script></body></html>
