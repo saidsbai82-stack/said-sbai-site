@@ -1,18 +1,138 @@
+
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>…</title>
-<link rel="stylesheet" href="sbnav.css"><script src="sbnav.js"></script>
-<style>html,body{margin:0;height:100%;background:#fff}#vroot{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#fff}#vroot iframe{flex:1;min-height:0;width:100%;border:0}.vmsg{margin:auto;padding:2rem;font:700 1.1rem/1.8 "IBM Plex Sans Arabic",Tajawal,system-ui,sans-serif;text-align:center;color:#12384a}</style></head>
-<body data-sbn-manual><div id="vroot"></div>
+<link rel="stylesheet" href="sbnav.css">
+<script src="sbnav.js"></script>
+
+<style>
+html,body{
+  margin:0;
+  height:100%;
+  background:#fff;
+}
+#vroot{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  height:100dvh;
+  background:#fff;
+}
+#vroot iframe{
+  flex:1;
+  min-height:0;
+  width:100%;
+  border:0;
+}
+.vmsg{
+  margin:auto;
+  padding:2rem;
+  font:700 1.1rem/1.8 "IBM Plex Sans Arabic",Tajawal,system-ui,sans-serif;
+  text-align:center;
+  color:#12384a;
+}
+</style>
+</head>
+
+<body data-sbn-manual>
+<div id="vroot"></div>
+
 <script>
 (function(){
-var q=new URLSearchParams(location.search),u=q.get('u')||'',title=q.get('t')||'',sec=q.get('s')||'arabic',root=document.getElementById('vroot'),ok=false,url;
-try{url=new URL(u);ok=(url.protocol==='https:'||url.protocol==='http:')&&(url.origin===location.origin||['alifba.onrender.com','readarabic.netlify.app','khututi.netlify.app'].indexOf(url.hostname)>-1)}catch(e){}
-if(['games','activities','arabic'].indexOf(sec)<0)sec='arabic';
-document.title=title||SBNav.t('home');
-var strip=SBNav.mountStrip({host:root,target:root,fallback:SBNav.root+'index.html#'+sec,extra:ok?{href:url.href}:null});
-strip.setCrumbs(SBNav.trail(sec).concat([{t:title||url&&url.hostname||''}]));
-if(ok){var f=document.createElement('iframe');f.title=title;f.src=url.href;f.setAttribute('allow','fullscreen; autoplay; microphone; clipboard-write');f.setAttribute('allowfullscreen','');root.appendChild(f)}
-else{var d=document.createElement('div');d.className='vmsg';d.textContent='الرابط غير مسموح به.';root.appendChild(d)}
+
+var q = new URLSearchParams(location.search);
+var u = q.get('u') || '';
+var title = q.get('t') || '';
+var sec = q.get('s') || 'arabic';
+var root = document.getElementById('vroot');
+
+var url = null;
+var ok = false;
+
+try {
+
+  // Resolve relative and absolute URLs correctly
+  url = new URL(u, location.href);
+
+  var allowedExternal = [
+    'alifba.onrender.com',
+    'readarabic.netlify.app',
+    'khututi.netlify.app'
+  ];
+
+  var isLocal = url.origin === location.origin;
+
+  var isAllowedExternal =
+    url.protocol === 'https:' &&
+    allowedExternal.indexOf(url.hostname) > -1;
+
+  ok =
+    (url.protocol === 'https:' || url.protocol === 'http:') &&
+    (isLocal || isAllowedExternal);
+
+} catch(e) {
+  ok = false;
+}
+
+if(['games','activities','arabic'].indexOf(sec) < 0){
+  sec = 'arabic';
+}
+
+document.title = title || SBNav.t('home');
+
+var strip = SBNav.mountStrip({
+  host:root,
+  target:root,
+  fallback:SBNav.root+'index.html#'+sec,
+  extra:ok ? {href:url.href} : null
+});
+
+strip.setCrumbs(
+  SBNav.trail(sec).concat([
+    {t:title || (url && url.hostname) || ''}
+  ])
+);
+
+if(ok){
+
+  var f = document.createElement('iframe');
+
+  f.title = title || 'Writing Workshop';
+  f.src = url.href;
+
+  f.setAttribute(
+    'allow',
+    'fullscreen; autoplay; microphone; clipboard-write'
+  );
+
+  f.setAttribute('allowfullscreen','');
+
+  root.appendChild(f);
+
+  f.addEventListener('error',function(){
+    root.innerHTML = '';
+
+    var d = document.createElement('div');
+    d.className = 'vmsg';
+    d.textContent = 'تعذر تحميل الورشة. تحقق من توفر الصفحة والملفات.';
+    root.appendChild(d);
+  });
+
+} else {
+
+  var d = document.createElement('div');
+  d.className = 'vmsg';
+
+  d.textContent = 'تعذر فتح الرابط: ' + u;
+
+  root.appendChild(d);
+
+}
+
 })();
-</script></body></html>
+</script>
+</body>
+</html>
