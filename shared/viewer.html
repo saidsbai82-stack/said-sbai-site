@@ -7,7 +7,7 @@
 <script>
 (function(){
 var q=new URLSearchParams(location.search),u=q.get('u')||'',title=q.get('t')||'',sec=q.get('s')||'arabic',root=document.getElementById('vroot'),ok=false,url;
-try{if(!u)throw 0;url=new URL(u,location.href);ok=(url.protocol==='https:'||url.protocol==='http:')&&url.pathname!==location.pathname&&(url.origin===location.origin||['alifba.onrender.com','readarabic.netlify.app','saidsbai82-stack.github.io'].indexOf(url.hostname)>-1)}catch(e){}
+try{url=new URL(u);ok=(url.protocol==='https:'||url.protocol==='http:')&&(url.origin===location.origin||['alifba.onrender.com','readarabic.netlify.app','khututi.netlify.app'].indexOf(url.hostname)>-1)}catch(e){}
 if(['games','activities','arabic'].indexOf(sec)<0)sec='arabic';
 document.title=title||SBNav.t('home');
 var strip=SBNav.mountStrip({host:root,target:root,fallback:SBNav.root+'index.html#'+sec,extra:ok?{href:url.href}:null});
