@@ -134,15 +134,15 @@ body.cmp header{max-width:1500px}#s3.card{max-width:1500px;padding:16px 20px}
 #lang{position:absolute;top:4px;inset-inline-end:0;min-width:0;width:auto;min-height:44px;border:0;border-radius:99px;padding:6px 14px;font:700 15px var(--ui);background:#fff;color:var(--text);cursor:pointer}
 @media(max-width:640px){#lang{position:static;margin:0 0 6px 6px}}
 
-.sitebar{max-width:1100px;margin:0 auto 14px;padding:10px 14px;background:#1e5568;color:#fff;border-radius:0 0 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 5px 16px rgba(20,44,58,.12);font-family:var(--ui)}
-.sitebar .brand{font-weight:900;letter-spacing:.3px;white-space:nowrap}
-.sitebar .brand{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.sitebar .sb-act{display:flex;align-items:center;gap:8px;flex:none}
-.sitebar .sb-act a{white-space:nowrap}
-.sitebar .sbn-fs{min-height:40px;min-width:40px;border-radius:9px;border-color:#ffffff66;background:#ffffff26}
-.sitebar .sbn-fs svg{width:20px;height:20px}
-@media(max-width:640px){.sitebar .sb-act{gap:6px}}
-.sitebar a{display:inline-flex;align-items:center;gap:7px;color:#1e5568;background:#f2b934;text-decoration:none;font-weight:800;border-radius:9px;padding:7px 13px;min-height:40px}
+.gwbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:0 -12px 14px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));background:linear-gradient(135deg,#0f1c2e,#1e5568);border-bottom:2px solid #f2b934;box-shadow:0 6px 18px #0f1c2e55;color:#fff;font-family:Tajawal,var(--ui);position:sticky;top:0;z-index:30}
+.gwbar b{flex:1;min-width:0;font-family:'Reem Kufi',Tajawal,var(--ui);font-weight:900;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.gwbar .sbn-crumbs.sbn-in{font-size:.8rem;max-width:55%}
+.gwbar .gwb,.gwbar .sbn-fs{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:38px;min-width:38px;padding:0 12px;background:#ffffff1f;color:#fff;border:1px solid #f2b934aa;border-radius:12px;font:800 .9rem Tajawal,var(--ui);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,transform .2s}
+.gwbar .gwb:hover,.gwbar .sbn-fs:hover{background:#f2b934;color:#0f1c2e;transform:translateY(-1px)}
+.gwbar .gwb:focus-visible,.gwbar .sbn-fs:focus-visible{outline:3px solid #f2b934;outline-offset:2px}
+.gwbar .sbn-fs svg{width:18px;height:18px}
+@media(max-width:640px){.gwbar{padding-inline:12px}.gwbar b{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.gwbar .gwb,.gwbar .sbn-fs{transition:none}}
 header{color:#142c3a;margin-bottom:16px}
 header h1{color:#1e5568;text-shadow:none}
 .sub{color:#b45f06}
@@ -152,15 +152,21 @@ header h1{color:#1e5568;text-shadow:none}
 .tab{border-color:#1e7783}.tab.on{background:#1e5568;color:#fff;border-color:#1e5568}
 #wrap{border-color:#f2b934}
 .ft{color:#526a76}.ft a{color:#1e7783}
-@media(max-width:640px){.sitebar{margin-inline:-12px;border-radius:0;padding-inline:14px}.sitebar .brand{font-size:14px}.sitebar a{font-size:13px}}
 
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <link rel="stylesheet" href="../shared/sbnav.css"><script src="../shared/sbnav.js"></script>
 </head>
 <body>
-<div class="sitebar"><span class="brand">SAID SBAI · PROFESOR PLACM</span><span class="sb-act"><a href="../index.html#activities">↩ العودة إلى الأنشطة</a><button type="button" class="sbn-fs" id="fsBtn"></button></span></div>
-<script>(function(){var SB=window.SBNav,b=document.getElementById("fsBtn");if(!b)return;if(!SB||!SB.toggleFS){b.style.display="none";return}var t=document.body;t.classList.add("sbn-ft");t.style.setProperty("--sbn-bg","#f5f8f9");b.addEventListener("click",function(){SB.toggleFS(t)});document.dispatchEvent(new Event("fullscreenchange"))})();</script>
+<div class="gwbar" id="topbar"><b>✍️ ورشة الخط العربي</b><button type="button" class="sbn-fs" id="fsBtn"></button><a class="gwb" href="../index.html#activities">✕ العودة إلى الأنشطة</a></div>
+<script>(function(){var SB=window.SBNav,bar=document.getElementById("topbar"),b=document.getElementById("fsBtn");if(!bar)return;
+if(!SB||!SB.toggleFS){b.style.display="none";return}
+/* breadcrumbs: الرئيسية › الأنشطة التربوية › (title) — same component and look as the games */
+try{var tr=SB.trail("activities"),c=document.createElement("div");c.className="sbn-crumbs sbn-in";c.setAttribute("role","navigation");c.setAttribute("aria-label","breadcrumb");
+tr.forEach(function(it){var a=document.createElement("a");a.href=it.href;a.setAttribute("data-sbn","crumb");a.textContent=it.t;c.appendChild(a);var sp=document.createElement("span");sp.className="sbn-sep";sp.setAttribute("aria-hidden","true");sp.textContent="›";c.appendChild(sp)});
+bar.insertBefore(c,bar.firstChild)}catch(e){}
+/* fullscreen (real API, with a CSS fallback for iPhone) */
+var t=document.body;t.classList.add("sbn-ft");t.style.setProperty("--sbn-bg","#f5f8f9");b.addEventListener("click",function(){SB.toggleFS(t)});document.dispatchEvent(new Event("fullscreenchange"))})();</script>
 <header>
 <button id="pb">🏅 إنجازاتي</button>
 <select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select>
