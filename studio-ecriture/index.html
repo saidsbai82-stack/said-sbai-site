@@ -8,16 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Katibeh&family=Vibes&family=Scheherazade+New:wght@700&family=Amiri:wght@700&family=Cairo:wght@400;700;900&family=Lalezar&family=Noto+Naskh+Arabic:wght@600&family=Noto+Nastaliq+Urdu:wght@600&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#06203b;--ink2:#0b4468;--paper:#faf7f0;--paper2:#f1e9d6;--text:#16263a;--gold:#d9a441;--teal:#169184;--rust:#d9633f;--blue:#2a5ba8;--violet:#7d4fc8;--r:22px;--ui:'Cairo',system-ui,sans-serif;color-scheme:light dark}
+:root{--ink:#1e5568;--ink2:#2c7089;--paper:#ffffff;--paper2:#edf3f5;--text:#142c3a;--gold:#f2b934;--teal:#1e7783;--rust:#b45f06;--blue:#2a7084;--violet:#657a9a;--r:16px;--ui:'Cairo',system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;font-family:var(--ui);color:var(--text);background:radial-gradient(ellipse at 85% 10%,var(--ink2),transparent 55%),var(--ink);background-color:var(--ink);padding:12px 12px 40px}
+body{margin:0;min-height:100vh;font-family:var(--ui);color:var(--text);background:#f5f8f9;padding:0 12px 40px}
 header{text-align:center;color:#fff;max-width:1100px;margin:0 auto 14px;position:relative}
 h1{font-family:'Lalezar',var(--ui);font-weight:400;font-size:clamp(34px,7vw,64px);margin:6px 0 0;text-shadow:0 4px 18px rgba(0,0,0,.45)}
 .sub{font-family:'Amiri',serif;color:var(--gold);font-size:clamp(18px,3vw,28px);margin:0}
 #pb{position:absolute;top:4px;inset-inline-start:0;background:var(--gold);color:#2a1a00;border:0;border-radius:99px;padding:10px 16px;font:700 16px var(--ui);cursor:pointer;min-height:44px}
-.card{max-width:1100px;margin:0 auto 16px;background:var(--paper);border-radius:var(--r);padding:clamp(14px,3vw,30px);box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.card{max-width:1100px;margin:0 auto 16px;background:var(--paper);border:1px solid #dde6e9;border-radius:var(--r);padding:clamp(14px,3vw,30px);box-shadow:0 6px 18px rgba(20,44,58,.08)}
 .hide{display:none!important}
 h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,30px)}
 .hint{margin:0 0 16px;color:#5b6676}
@@ -133,10 +133,26 @@ body.cmp header{max-width:1500px}#s3.card{max-width:1500px;padding:16px 20px}
 }
 #lang{position:absolute;top:4px;inset-inline-end:0;min-width:0;width:auto;min-height:44px;border:0;border-radius:99px;padding:6px 14px;font:700 15px var(--ui);background:#fff;color:var(--text);cursor:pointer}
 @media(max-width:640px){#lang{position:static;margin:0 0 6px 6px}}
+
+.sitebar{max-width:1100px;margin:0 auto 14px;padding:10px 14px;background:#1e5568;color:#fff;border-radius:0 0 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 5px 16px rgba(20,44,58,.12);font-family:var(--ui)}
+.sitebar .brand{font-weight:900;letter-spacing:.3px;white-space:nowrap}
+.sitebar a{display:inline-flex;align-items:center;gap:7px;color:#1e5568;background:#f2b934;text-decoration:none;font-weight:800;border-radius:9px;padding:7px 13px;min-height:40px}
+header{color:#142c3a;margin-bottom:16px}
+header h1{color:#1e5568;text-shadow:none}
+.sub{color:#b45f06}
+#pb{background:#f2b934;color:#142c3a}
+.card h2{color:#1e5568}
+.btn.go{background:#1e7783}.btn.dark{background:#1e5568}
+.tab{border-color:#1e7783}.tab.on{background:#1e5568;color:#fff;border-color:#1e5568}
+#wrap{border-color:#f2b934}
+.ft{color:#526a76}.ft a{color:#1e7783}
+@media(max-width:640px){.sitebar{margin-inline:-12px;border-radius:0;padding-inline:14px}.sitebar .brand{font-size:14px}.sitebar a{font-size:13px}}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body>
+<div class="sitebar"><span class="brand">SAID SBAI · PROFESOR PLACM</span><a href="../index.html#activities">↩ العودة إلى الأنشطة</a></div>
 <header>
 <button id="pb">🏅 إنجازاتي</button>
 <select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select>
