@@ -156,7 +156,7 @@ header h1{color:#1e5568;text-shadow:none}
 <link rel="stylesheet" href="../shared/sbnav.css"><script src="../shared/sbnav.js"></script>
 </head>
 <body>
-<div class="gwbar" id="topbar"><b><span aria-hidden="true">✍️</span> ورشة الخط العربي</b><button type="button" class="sbn-fs" id="fsBtn"></button><a class="gwb" href="../index.html#activities"><span aria-hidden="true">✕</span> العودة إلى الأنشطة</a></div>
+<div class="gwbar" id="topbar"><b role="heading" aria-level="1"><span aria-hidden="true">✍️</span> ورشة الخط العربي</b><button type="button" class="sbn-fs" id="fsBtn"></button><a class="gwb" href="../index.html#activities"><span aria-hidden="true">✕</span> العودة إلى الأنشطة</a></div>
 <script>(function(){var SB=window.SBNav,bar=document.getElementById("topbar"),b=document.getElementById("fsBtn");if(!bar)return;
 if(!SB||!SB.toggleFS){b.style.display="none";return}
 /* breadcrumbs: الرئيسية › الأنشطة التربوية › (title) — same component and look as the games */
@@ -166,8 +166,6 @@ bar.insertBefore(c,bar.firstChild)}catch(e){}
 /* fullscreen (real API, with a CSS fallback for iPhone) */
 var t=document.body;t.classList.add("sbn-ft");t.style.setProperty("--sbn-bg","#f5f8f9");b.addEventListener("click",function(){SB.toggleFS(t)});document.dispatchEvent(new Event("fullscreenchange"))})();</script>
 <header>
-<button id="pb">🏅 إنجازاتي</button>
-<h1>ورشة الخط العربي</h1>
 <p class="sub">سِحْرُ الخَطِّ العَرَبِيِّ</p>
 </header>
 <main>
@@ -390,7 +388,6 @@ function award(){BD.forEach((b,i)=>{if(!P.badges.includes(i)&&b[3]()){P.badges.p
 function showProg(){$('#s4 h2').textContent=S.name?'إنجازات '+S.name:'إنجازاتي';const tot=Object.values(P.best).reduce((a,b)=>a+b,0);
 $('#tot').textContent=`مجموع نجومك: ${tot} ★ · الأوسمة: ${P.badges.length} من ${BD.length}`;
 $('#bds').innerHTML=BD.map((b,i)=>`<div class="bd ${P.badges.includes(i)?'':'lock'}"><div class="ic">${b[0]}</div><b>${b[1]}</b><small>${b[2]}</small></div>`).join('');show(4)}
-$('#pb').onclick=showProg;
 $('#back3').onclick=()=>{S.item?enter():show(1)};
 /* decorate */
 const FILLS=[['none','بدون','#fff'],['solid','لون القلم',null],['gold','ذهبي','linear-gradient(90deg,#f6e27a,#d9a441,#9c6b12)'],['rain','قوس قزح','linear-gradient(90deg,#e33,#fb3,#3c6,#39f,#93f)'],['sun','غروب','linear-gradient(90deg,#d9a441,#d9633f,#7d4fc8)'],['sea','بحر','linear-gradient(90deg,#169184,#2a5ba8)']];
