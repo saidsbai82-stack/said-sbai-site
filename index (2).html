@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ورشة الخط العربي</title>
+<meta name="claude:search" content="Interactive Arabic calligraphy learning studio. Children pick or type a name, choose one of seven script styles, then trace dashed letters, words or their name with a reed pen and coloured ink. Includes scoring, stars and achievement badges. Looks like an ink-navy and parchment classroom smartboard activity.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Katibeh&family=Vibes&family=Scheherazade+New:wght@700&family=Amiri:wght@700&family=Cairo:wght@400;700;900&family=Lalezar&family=Noto+Naskh+Arabic:wght@600&family=Noto+Nastaliq+Urdu:wght@600&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06203b;--ink2:#0b4468;--paper:#faf7f0;--paper2:#f1e9d6;--text:#16263a;--gold:#d9a441;--teal:#169184;--rust:#d9633f;--blue:#2a5ba8;--violet:#7d4fc8;--r:22px;--ui:'Cairo',system-ui,sans-serif;color-scheme:light dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:var(--ui);color:var(--text);background:radial-gradient(ellipse at 85% 10%,var(--ink2),transparent 55%),var(--ink);background-color:var(--ink);padding:12px 12px 40px}
+header{text-align:center;color:#fff;max-width:1100px;margin:0 auto 14px;position:relative}
+h1{font-family:'Lalezar',var(--ui);font-weight:400;font-size:clamp(34px,7vw,64px);margin:6px 0 0;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+.sub{font-family:'Amiri',serif;color:var(--gold);font-size:clamp(18px,3vw,28px);margin:0}
+#pb{position:absolute;top:4px;inset-inline-start:0;background:var(--gold);color:#2a1a00;border:0;border-radius:99px;padding:10px 16px;font:700 16px var(--ui);cursor:pointer;min-height:44px}
+.card{max-width:1100px;margin:0 auto 16px;background:var(--paper);border-radius:var(--r);padding:clamp(14px,3vw,30px);box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.hide{display:none!important}
+h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,30px)}
+.hint{margin:0 0 16px;color:#5b6676}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.chip{font:700 clamp(20px,3vw,28px) var(--ui);background:#fff;border:3px solid var(--c,var(--blue));color:var(--text);border-radius:18px;padding:16px 8px;cursor:pointer;min-height:64px;transition:transform .15s,background .15s}
+.chip:hover,.chip:focus-visible{transform:translateY(-3px);background:var(--paper2)}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+input{flex:1;min-width:180px;font:400 22px var(--ui);padding:14px 16px;border:3px solid var(--paper2);border-radius:16px;background:#fff;color:var(--text)}
+.btn{font:700 18px var(--ui);border:0;border-radius:16px;padding:12px 20px;min-height:52px;cursor:pointer;background:#fff;color:var(--text);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.btn.go{background:var(--teal);color:#fff}.btn.gold{background:var(--gold);color:#2a1a00}.btn.dark{background:var(--ink);color:#fff}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.sty{background:#fff;border:3px solid var(--c);border-radius:20px;padding:12px 8px;cursor:pointer;text-align:center;font-family:var(--ui);color:var(--text);min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.sty .pv{font-size:clamp(34px,5vw,50px);line-height:1.5;color:var(--c)}
+.sty:hover{background:var(--paper2)}.sty small{font-size:15px}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{border-radius:99px;padding:8px 18px;min-height:44px;font:700 17px var(--ui);border:2px solid var(--gold);background:#fff;cursor:pointer;color:var(--text)}
+.tab.on{background:var(--gold);color:#2a1a00}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.it{flex:0 0 auto;min-width:52px;min-height:52px;font-size:24px;border-radius:14px;border:2px solid var(--paper2);background:#fff;cursor:pointer;padding:4px 12px;font-family:var(--ui);color:var(--text)}
+.it.on{border-color:var(--teal);background:#e1f4f1}.it i{display:block;font-size:11px;font-style:normal;color:var(--gold);min-height:13px}
+.sb .it{font-size:15px;min-height:44px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.sw{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cfc6b0;cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 4px var(--ink)}
+.sw.rb{background:conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)}
+.sz{width:48px;height:48px;border-radius:14px;border:3px solid transparent;background:#fff;cursor:pointer;display:grid;place-items:center}
+.sz.on{border-color:var(--ink)}.sz b{background:var(--ink);border-radius:50%;display:block}
+.stage{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
+.pot{text-align:center;font:700 16px var(--ui);color:#7a4a25;background:var(--paper2);border-radius:20px;padding:12px 6px;cursor:pointer;border:0}
+.pot svg{width:100%;max-width:120px}
+.pot.pulse svg{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+#wrap{position:relative;border:3px solid var(--gold);border-radius:20px;background:#fff linear-gradient(transparent 30%,#e9e3d3 30% calc(30% + 2px),transparent calc(30% + 2px) 50%,#e9e3d3 50% calc(50% + 2px),transparent calc(50% + 2px) 72%,#e9e3d3 72% calc(72% + 2px),transparent calc(72% + 2px));overflow:hidden;touch-action:none;cursor:none}
+#wrap canvas{position:absolute;inset:0}
+#pen{position:absolute;left:0;top:0;pointer-events:none;width:70px;height:70px;transform:translate(-100px,-100px);z-index:3}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#msg{margin-top:12px;font:700 22px var(--ui);min-height:34px}
+.stars{color:var(--gold);font-size:30px;letter-spacing:4px}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.bd{background:#fff;border-radius:18px;padding:14px;text-align:center;border:3px solid var(--gold)}
+.bd.lock{filter:grayscale(1);opacity:.45;border-color:#ccc}.bd .ic{font-size:40px}.bd small{display:block;color:#5b6676}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border:2px solid var(--gold);border-radius:99px;padding:12px 22px;font:700 18px var(--ui);z-index:9;opacity:0;pointer-events:none;transition:opacity .3s}
+#toast.on{opacity:1}
+@media(max-width:640px){.stage{grid-template-columns:1fr}.pot{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px}.pot svg{max-width:56px}#pb{position:static;margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.deco{margin-top:14px;background:var(--paper2);border-radius:18px;padding:12px 14px}
+.deco summary{font:700 20px var(--ui);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.dr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.dr>b{min-width:96px}
+.op{min-width:46px;min-height:46px;border-radius:14px;border:3px solid transparent;background:#fff;cursor:pointer;font:700 15px var(--ui);color:var(--text);padding:4px 10px;box-shadow:0 0 0 2px #e4dcc7}
+.op.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--gold)}.op.e{font-size:26px;padding:2px 8px}.op.sq{width:46px;padding:0}
+.note{font-size:15px;color:#7a4a25;margin:0}
+#pv{position:fixed;inset:0;background:rgba(3,15,30,.9);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+#pv img{max-width:100%;max-height:60vh;background:#fff;border-radius:14px}
+#pv p{color:#fff;text-align:center;max-width:580px;margin:0}
+#ps{display:none}
+@page{margin:12mm}
+@media print{body{background:#fff!important;padding:0}body>*:not(#ps){display:none!important}#ps{display:block!important;text-align:center}#ps img{width:100%;max-height:88vh;object-fit:contain}#ps h2{font-size:20px}}
+.it.sn{font-size:17px;white-space:nowrap}
+.op.mk{min-width:46px;padding:4px;color:var(--text)}.op.mk svg{display:block}
+.ft{max-width:1100px;margin:0 auto;text-align:center;color:#9fb4c8;font-size:14px}.ft a{color:var(--gold)}
+.tbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}.tbar .tools{margin:0}.tbar .pot{width:64px;padding:4px;border-radius:16px;flex:0 0 auto}.tbar .pot svg{width:100%;max-width:54px}.stage{display:block}
+@media(max-width:640px){.tbar .pot{display:block;width:60px;padding:4px}}
+.chip small{display:block;font:400 14px var(--ui);color:#5b6676;margin-top:2px}
+.chip.del{border-color:#c33;background:#fde8e8}
+textarea,select{font:400 20px var(--ui);padding:12px 14px;border:3px solid var(--paper2);border-radius:16px;background:#fff;color:var(--text);width:100%}
+select{width:auto;min-width:180px}
+.empty{padding:18px;text-align:center;color:#5b6676;background:var(--paper2);border-radius:16px;grid-column:1/-1}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+.gi{margin:0;background:#fff;border-radius:16px;padding:8px;border:2px solid var(--paper2);position:relative}
+.gi img{width:100%;border-radius:10px;display:block}.gi figcaption{font-size:15px;margin-top:6px}
+.gi button{position:absolute;top:6px;inset-inline-start:6px;min-height:36px;padding:4px 12px;font-size:14px}
+.studio{display:flex;flex-direction:column}
+#hd{order:1}#sd2{display:contents}#sd2 .tbar{order:2}#bd{order:3}#sd2 .deco{order:4}
+body.cmp h1{font-size:clamp(26px,4vw,38px);margin:0}body.cmp .sub{display:none}body.cmp header{margin-bottom:8px}
+@media(min-width:1000px){
+body.cmp header{max-width:1500px}#s3.card{max-width:1500px;padding:16px 20px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto 1fr;gap:0 20px;align-items:start}
+#hd{grid-column:1;grid-row:1;order:0}#bd{grid-column:1;grid-row:2;order:0}
+#sd2{display:block;grid-column:2;grid-row:1/3;order:0;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;background:var(--paper2);border-radius:16px;padding:8px}
+#sd2 .tbar,#sd2 .deco{order:0}#sd2 .tbar{margin:0 0 8px}#sd2 .deco{margin:0;padding:0;background:none}
+#sd2 .deco summary{min-height:24px;font-size:13px}
+#sd2 .dr{margin:3px 0;gap:3px}#sd2 .dr>b{min-width:100%;font-size:11px;color:#5b6676}
+#sd2 .op{min-width:26px;min-height:26px;font-size:11px;padding:1px 6px;border-width:2px;border-radius:8px}#sd2 .op.sq{width:26px;padding:0}#sd2 .op.e{font-size:15px;padding:0 3px}#sd2 .note{font-size:10px;margin:2px 0}
+#sd2 .sw{width:22px;height:22px;border-width:2px}#sd2 .sz{width:28px;height:28px;border-radius:8px;border-width:2px}#sd2 .tools{gap:5px}#sd2 .tbar{gap:6px}#sd2 .tbar .pot{width:36px;padding:2px;border-radius:10px}#sd2 .tbar .pot svg{max-width:30px}
+#sd2 .op.mk svg{width:16px;height:16px}
+}
+.trow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}
+.trow .tabs{margin:0}.trow .scroll{flex:1 1 220px;min-width:0;padding:2px}
+#items .it.on{background:rgba(6,32,59,.68);border-color:transparent;color:#fff}#items .it.on i{color:#f6d37a}
+.vs{display:inline-block;width:1px;height:20px;background:#cfc6b0;margin:0 4px}
+@media(min-width:1000px){
+#hd .tabs{margin:0}#hd .tab{min-height:28px;padding:2px 11px;font-size:13px;border-width:2px}
+#hd #items .it{min-width:28px;min-height:28px;padding:1px 9px;font-size:16px;border-width:2px;border-radius:9px}
+#hd #items .it i{display:inline;min-height:0;font-size:9px;margin-inline-end:3px}
+#hd .sb .it{min-width:28px;min-height:28px;padding:1px 9px;font-size:13px;border-width:2px;border-radius:9px}
+#hd .row .btn,.acts .btn{min-height:30px;font-size:13px;padding:3px 11px;border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+#msg{font-size:16px;min-height:24px}
+}
+.tbar{flex-direction:column;align-items:flex-start;gap:8px}.tb1{display:flex;align-items:center;gap:8px}.tb1 .tools{margin:0}
+.sb{flex-wrap:wrap;overflow:visible}
+#items{flex-wrap:wrap;overflow:visible}.trow.stack #items{flex:1 1 100%}
+@media(min-width:700px){
+#hd .tab{min-height:28px;padding:2px 11px;font-size:13px;border-width:2px}
+#hd #items .it{min-width:28px;min-height:28px;padding:1px 9px;font-size:16px;border-width:2px;border-radius:9px}
+#hd #items .it.sn{font-size:14px}
+#hd #items .it i{display:inline;min-height:0;font-size:9px;margin-inline-end:3px}
+#hd .sb .it{min-width:28px;min-height:28px;padding:1px 9px;font-size:13px;border-width:2px;border-radius:9px}
+#srow{gap:6px;margin:0 0 6px!important}
+#srow input{flex:1 1 200px;min-width:140px;min-height:30px;font:400 14px var(--ui);padding:3px 10px;border-width:2px;border-radius:10px}
+#srow .btn{min-height:30px;font-size:13px;padding:3px 11px;border-radius:10px}
+#hd .row .btn,.acts .btn{min-height:30px;font-size:13px;padding:3px 11px;border-radius:10px}
+}
+#lang{position:absolute;top:4px;inset-inline-end:0;min-width:0;width:auto;min-height:44px;border:0;border-radius:99px;padding:6px 14px;font:700 15px var(--ui);background:#fff;color:var(--text);cursor:pointer}
+@media(max-width:640px){#lang{position:static;margin:0 0 6px 6px}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<header>
+<button id="pb">🏅 إنجازاتي</button>
+<select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select>
+<h1>ورشة الخط العربي</h1>
+<p class="sub">سِحْرُ الخَطِّ العَرَبِيِّ</p>
+</header>
+<main>
+<section id="s1" class="card">
+<div class="row" style="margin:0 0 14px;align-items:center"><button class="btn" id="gb">🖼 المعرض</button></div>
+<h2>اكتب ولوّن اسمك</h2>
+<p class="hint">ابحث عن اسمك واضغط عليه، أو اكتبه:</p>
+<div class="chips" id="chips"></div>
+<div class="row"><input id="nm" placeholder="اكتب اسمك هنا" maxlength="20" autocomplete="off"><button class="btn go" id="ok">اختيار</button></div>
+<div class="row hide" id="ered"><button class="btn" id="ed">✏️ تعديل الأسماء</button></div>
+<details class="deco"><summary>🔒 الخصوصية</summary>
+<p class="note">كل الأسماء والنجوم والأعمال محفوظة في ذاكرة هذا المتصفح على هذا الجهاز فقط، ولا ترسلها الصفحة إلى أي مكان. مسح بيانات المتصفح يحذفها أيضاً.</p>
+<div class="row"><button class="btn" id="wipe">🗑 مسح كل البيانات المحفوظة</button></div></details>
+</section>
+
+<section id="s2" class="card hide">
+<h2>اختر نوع الخط، فيتغيّر شكل اسمك</h2>
+<p class="hint">لكل خط شخصية: جرّب أكثر من واحد لتفتح وسام «رحّالة الخطوط». الخطوط المكتوب بجانبها «تقريبي» قريبة من الطراز وليست مطابقة له.</p>
+<div class="styles" id="styles"></div>
+<div class="row"><button class="btn" id="back1">→ تغيير الاسم</button></div>
+</section>
+
+<section id="s3" class="card hide">
+<div class="studio">
+<div id="hd">
+<div class="row" style="margin:0 0 10px;align-items:center"><button class="btn" id="bst">→ الأسماء</button><button class="btn" id="gb2">🖼 المعرض</button><span class="note" id="who"></span></div>
+<div class="trow"><div class="tabs" id="tabs"></div><div class="scroll" id="items"></div></div>
+<div class="row hide" id="srow" style="margin:0 0 10px"><input id="cs" maxlength="40" placeholder="اكتب جملتك هنا (حتى ٤٠ حرفاً)"><button class="btn go" id="ca">أضف جملة</button><button class="tab" id="tg">التشكيل: ظاهر</button></div>
+<div class="scroll sb" id="sb"></div>
+<p class="note" id="sd"></p>
+</div>
+<aside id="sd2">
+<div class="tbar"><div class="tb1"><button class="pot pulse" id="pot" aria-label="خذ القلم" title="خُذِ القَلَمَ">
+<svg viewBox="0 0 120 120"><line x1="70" y1="40" x2="108" y2="4" stroke="#c4934f" stroke-width="9" stroke-linecap="round"/><ellipse cx="60" cy="78" rx="46" ry="34" fill="#2a4fa8"/><ellipse cx="60" cy="52" rx="28" ry="9" fill="#e9dfc8"/><ellipse id="ink" cx="60" cy="53" rx="22" ry="6" fill="#2a5ba8"/><g fill="none" stroke="#e5b95c" stroke-width="2.5"><path d="M38 84l8-8 8 8-8 8zM56 84l8-8 8 8-8 8zM74 84l8-8 8 8-8 8z"/></g></svg>
+</button><div class="tools" id="szs"></div></div><div class="tools" id="tools"></div></div>
+<details class="deco" open><summary>🎨 تلوين وزخرفة عملك</summary><div id="dc"></div></details>
+</aside>
+<div id="bd">
+<div id="wrap"><canvas id="lf"></canvas><canvas id="g"></canvas><canvas id="c"></canvas><canvas id="ld"></canvas><canvas id="lfr" style="pointer-events:none"></canvas>
+<svg id="pen" viewBox="0 0 70 70"><line x1="62" y1="4" x2="8" y2="62" stroke="#c4934f" stroke-width="9" stroke-linecap="round"/><line x1="62" y1="4" x2="52" y2="15" stroke="#8a5f2c" stroke-width="9" stroke-linecap="round"/><path d="M4 68l3-12 7 5z" fill="#2b1d10"/></svg></div>
+<div class="acts"><button class="btn" id="undo">↶ تراجع</button><button class="btn" id="clr">🗑 مسح</button><button class="btn gold" id="chk">✓ تحقّق</button><button class="btn go hide" id="nxt">التالي ←</button><button class="btn hide" id="sv">💾 حفظ صورة</button><button class="btn" id="gal">🖼 حفظ في المعرض</button><button class="btn" id="pr">🖨 طباعة</button></div>
+<div id="msg" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section id="s4" class="card hide">
+<h2>إنجازاتي</h2>
+<p class="hint" id="tot"></p>
+<div class="badges" id="bds"></div>
+<div class="row"><button class="btn dark" id="back3">→ العودة إلى الورشة</button></div>
+</section>
+
+<section id="s6" class="card hide">
+<h2>🖼 معرض الإنتاجات</h2>
+<p class="hint">تُحفظ هنا نسخة من كل عمل تضغط عليه «تحقّق» أو «حفظ في المعرض»، على هذا الجهاز فقط. ⭐ تعني أنه محفوظ في المعرض.</p>
+<div class="row" style="align-items:center"><select id="gl" aria-label="التلميذ"></select><select id="gk" aria-label="النوع"><option value="all">كل ما كُتب (مكتوب ومحفوظ)</option><option value="saved">المحفوظة فقط</option></select><span class="note" id="gcount"></span></div>
+<div class="gg" id="gg"></div>
+<div class="row"><button class="btn go" id="gx">📦 تصدير الكل (ZIP)</button><button class="btn dark" id="gback">→ رجوع</button></div>
+</section>
+</main>
+<footer class="ft">علامات التشكيل والزخارف: <a href="https://www.vecteezy.com" target="_blank" rel="noopener noreferrer">Vecteezy.com</a></footer>
+<div id="pv" class="hide"><img id="pvi" alt="عملك"><p>للطباعة: استعمل زر «تصدير» (Export) ← PDF أعلى هذه الصفحة، ثم اطبع الملف. وعلى الهاتف يمكنك الضغط مطوّلاً على الصورة لحفظها.</p><div class="row"><button class="btn go hide" id="pvs">💾 حفظ الصورة</button><button class="btn" id="pvx">إغلاق</button></div></div>
+<div id="ps"><h2 id="pst"></h2><img id="psi" alt=""></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const ST=[['naskh','خط النسخ','Noto Naskh Arabic',600,'#c48a1c','الأوضح للقراءة، وهو خط الكتب والمصاحف.'],['ruqaa','خط الرقعة','Aref Ruqaa',700,'#169184','سريع ومختصر، وهو خط الكتابة اليدوية اليومية.'],['kufi','الخط الكوفي','Reem Kufi',700,'#d9633f','هندسي بزوايا حادة، ومن أقدم الخطوط العربية.'],['title','خط العناوين','Lalezar',400,'#7d4fc8','عريض ومزخرف يناسب العناوين واللافتات.'],['amiri','خط الأميري','Amiri',700,'#2a5ba8','نسخ كلاسيكي على طراز المطابع العربية القديمة.'],['nasta','خط النستعليق','Noto Nastaliq Urdu',600,'#169184','مائل رشيق، تُكتب به الفارسية والأردية.'],['bold','خط عريض','Cairo',900,'#d9633f','واضح وعريض، مناسب للمبتدئين.'],['thuluth','الثلث (تقريبي)','Katibeh',400,'#7d4fc8','على طراز الثلث: حروف منحنية وامتدادات أنيقة.'],['diwani','الديواني (تقريبي)','Vibes',400,'#c48a1c','زخرفي يقترب من الديواني: حروف متراصة وملتفّة.'],['mshkul','النسخ المشكول','Scheherazade New',700,'#2a5ba8','نسخ تقليدي يُظهر الحركات والتشكيل بوضوح.']];
+const PRE=['الحَمْدُ لِلَّهِ','لُغَةُ الضَّادِ','لُغَةُ الضَّادِ تَجْمَعُنَا','بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','العِلْمُ نُورٌ','الصَّبْرُ مِفْتَاحُ الفَرَجِ','أُحِبُّ لُغَتِي العَرَبِيَّةَ','صَبَاحُ الخَيْرِ'];
+const MK=[["fatha","فتحة","M-123 76C-91 68 -25 28 11 11C75 -19 89 -16 123 -76C98 -75 -103 4 -123 76L-123 76Z",246,153],["fatha2","فتحة عريضة","M-183 120C-150 112 -25 40 10 19C56 -8 183 -66 170 -119C156 -120 -174 18 -183 120L-183 120Z",366,240],["tan","تنوين فتح","M-112 110C-79 101 -9 60 27 42C89 12 117 11 143 -48C120 -47 -91 31 -112 110L-112 110ZM-143 52C-115 42 -101 31 -76 18C-53 5 -31 -5 -6 -17C17 -28 41 -38 65 -50C87 -60 102 -83 112 -110C62 -101 -119 -26 -143 52L-143 52Z",286,221],["tan2","تنوين رفيع","M-207 106L-214 128C-194 125 -206 128 -199 121C-151 113 45 43 116 19C167 2 187 9 197 -47C141 -37 41 1 -16 20L-170 75C-192 82 -202 83 -207 106L-207 106ZM-188 49C-84 16 26 -30 133 -63C176 -76 214 -77 211 -128C140 -117 63 -84 -3 -60C-39 -46 -71 -34 -107 -20C-152 -3 -184 -3 -188 49L-188 49Z",427,256],["kasra","كسرة","M-144 69C-95 86 -3 57 36 37C69 21 144 -37 134 -86C116 -84 85 -57 71 -47C46 -27 37 -18 5 -4C-21 7 -47 18 -73 27C-126 45 -139 43 -144 69L-144 69Z",288,172],["damma","ضمة","M81 12C133 -172 -21 -83 -19 -8C-17 26 11 26 36 41L2 81C-18 98 -65 124 -89 138C-129 160 -125 155 -133 172C-100 169 -41 139 -17 126C29 99 46 67 67 52L100 74L110 36C99 27 89 21 81 12L81 12ZM59 -3C55 -2 63 13 28 -10C-17 -39 21 -59 61 -50L59 -3Z",265,345],["damma2","ضمتان","M169 32C138 94 0 157 -63 200C-52 210 -64 207 -44 207C-24 200 -5 193 15 186C73 161 105 145 153 105C178 85 185 67 209 45C220 51 232 58 244 65C255 72 243 66 256 72C262 54 267 36 273 18C259 10 244 1 230 -8C244 -70 262 -106 223 -158C161 -165 123 -118 103 -80C60 3 128 2 169 32L169 32ZM-43 32C-84 111 -251 169 -273 208C-224 214 -101 145 -53 104C-32 85 -24 65 -2 45C13 55 28 64 44 74C59 51 60 43 61 16C48 8 34 1 21 -7C28 -50 46 -88 31 -131C3 -214 -114 -111 -118 -42C-121 13 -73 10 -43 32L-43 32ZM-14 -29C-36 -30 -51 -34 -69 -48C-94 -68 -79 -100 -42 -98C0 -96 0 -64 -14 -29L-14 -29ZM174 -100C209 -98 211 -75 198 -26C178 -25 158 -36 144 -49C118 -71 138 -102 174 -100L174 -100Z",546,428],["shadda","شدّة","M24 -88C-5 -70 -22 9 -70 -7C-89 -27 -77 -50 -91 -75C-118 -64 -159 17 -132 54C-97 102 -21 57 4 38C119 86 159 -76 113 -102C85 -86 72 25 36 -69C29 -87 36 -78 24 -88L24 -88Z",318,204],["shadda2","شدّة صغيرة","M14 -50C-1 -27 -23 -1 -65 -8L-61 -56C-82 -51 -71 -58 -82 -43C-91 -32 -109 10 -104 34C-96 72 -50 67 -20 48C9 29 -12 32 18 37C68 47 109 -23 94 -72C72 -64 67 -21 38 -31C18 -39 41 -39 14 -50L14 -50Z",217,145],["sukun","سكون","M13 -89C-55 -66 -111 117 8 95C111 76 95 -117 13 -89L13 -89ZM46 27C6 60 -61 55 -25 -12C5 -68 48 -39 46 27L46 27Z",222,233],["madda","مدّة","M-164 61C-127 47 -134 13 -84 33C-47 47 -22 55 21 51C88 45 158 1 164 -61C124 -48 91 13 -24 -16C-58 -25 -90 -48 -119 -27C-135 -14 -160 30 -164 61L-164 61Z",328,123],["hamza","همزة","M7 -28C-178 203 130 152 178 55C127 60 28 118 -23 69C-39 38 60 -34 89 -48C116 -60 120 -60 120 -98C95 -92 90 -76 66 -71C10 -58 -13 -105 32 -114C57 -119 44 -108 64 -99C122 -203 -20 -141 -26 -83C-30 -52 -4 -43 7 -28L7 -28Z",356,406],["alifk","ألف خنجرية","M-38 33C-38 151 49 135 42 38C25 49 29 73 6 72C-49 70 10 -116 12 -151C-19 -130 -38 0 -38 33L-38 33Z",97,301],["d1","نقطة","M-15 -45C-70 -27 -53 67 22 45C70 30 54 -67 -15 -45L-15 -45Z",140,135],["d2","نقطتان","M37 -49C-19 -23 16 66 82 38C129 17 104 -79 37 -49L37 -49ZM-79 -40C-129 -22 -106 79 -32 46C11 27 -6 -68 -79 -40L-79 -40Z",258,158],["d3","ثلاث نقاط","M-41 -91C-86 -71 -67 22 4 -5C54 -25 31 -124 -41 -91L-41 -91ZM-75 12C-126 28 -112 124 -37 101C12 86 -2 -10 -75 12L-75 12ZM41 -2C16 7 3 28 13 61C20 85 48 96 77 87C126 73 110 -25 41 -2L41 -2Z",252,248],["d2v","نقطتان عموديتان","M-25 -106C-75 -80 -47 5 20 -19C44 -28 53 -58 42 -88C34 -108 1 -119 -25 -106L-25 -106ZM-12 7C-61 23 -49 119 27 97C75 83 63 -17 -12 7L-12 7Z",151,237],["l1","معيّن","M-70 11L24 69C37 51 62 8 70 -13L-22 -69L-70 11Z",139,138],["l2","معيّنان","M1 -9L-90 -61C-102 -49 -131 6 -137 24C-106 36 -72 62 -41 77L-3 8L90 60L137 -21L44 -77C19 -47 19 -32 1 -9L1 -9Z",274,153],["l3","ثلاثة معيّنات","M69 -19L-24 -70L-62 -4C-93 -16 -126 -45 -155 -56L-203 27L-105 82C-94 61 -82 31 -66 16L23 67L63 3L156 56L203 -29L108 -82L69 -19Z",406,165],["o1","زخرفة ١","M128 -147C138 -139 134 -148 139 -133C142 -125 141 -120 141 -112C140 -88 134 -90 141 -64C224 -42 274 -301 58 -186C-21 -144 -129 -67 -171 -3C-202 43 -206 116 -140 124C-103 128 -77 111 -99 77C-130 28 -172 13 -21 -97C2 -114 89 -171 128 -147L128 -147ZM19 62C4 45 -12 38 -21 15C-3 3 12 -4 41 2C96 83 -16 147 -69 177C-115 202 -179 227 -231 253C-252 264 -268 271 -274 292C-209 301 57 212 97 56C119 -33 60 -118 -38 -19C-64 8 -97 33 -59 80C-8 143 19 99 19 62L19 62Z",548,602],["o2","زخرفة ٢","M200 -182C186 -216 117 -218 77 -213C-49 -197 -171 -17 -112 41C-95 58 -76 50 -65 33C-43 0 -61 -6 -72 -24C-101 -72 17 -166 71 -184C133 -204 174 -175 200 -182L200 -182ZM35 -60C67 -84 142 -60 -31 81L-163 177C-180 190 -197 194 -200 218C-162 212 -43 138 -11 116C126 25 165 -143 78 -132C47 -128 8 -86 -6 -67C-16 -52 -23 -35 -22 -15C-20 5 -7 25 13 23C30 23 41 0 46 -15C58 -48 35 -35 35 -60L35 -60Z",400,436],["o3","زخرفة ٣","M12 78C-13 59 -42 -70 -121 -54C-126 -38 -128 -19 -124 2C-116 8 -94 26 -78 28C-68 30 -59 19 -37 52C-22 75 -7 139 14 152L36 49C54 -95 91 -31 112 -15C126 -41 128 -58 108 -77C32 -152 17 37 12 78L12 78Z",257,304],["o4","زخرفة ٤","M115 65C100 45 92 2 53 -40C-5 -103 -8 -71 -99 0C-138 31 -235 89 -250 105C-173 94 -50 7 -29 -40L-22 -25C8 40 51 -32 90 81C97 101 101 126 120 135C156 82 125 -24 174 -59C205 -58 199 -41 218 -30C250 -98 176 -135 151 -87C128 -45 128 18 115 65L115 65Z",501,270],["sw1","ذيل قصير","M-556 226L-280 117C-183 81 -89 48 8 13L443 -136C516 -161 539 -150 556 -226C434 -201 -196 28 -317 75L-524 160C-537 170 -556 199 -556 226L-556 226Z",1111,451],["sw2","ذيل طويل","M-785 308L-403 141C-36 -5 243 -90 620 -197C655 -207 690 -215 725 -226C761 -236 774 -269 785 -308C662 -287 66 -95 -56 -56C-189 -12 -326 39 -454 91C-521 118 -581 144 -643 174C-710 205 -769 229 -785 308L-785 308Z",1570,615]];
+const MP={};
+const NAMES=['هاجر','آدم','وسام','مريم','إصيلة','أيوب','فاطمة','يوسف'];
+const LET='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+const WORDS=['سلام','قلم','كتاب','مدرسة','وردة','شمس','قمر','بحر'];
+const COLS=['rainbow','#1b2238','#7d4fc8','#d9a441','#d9633f','#169184','#2a5ba8'];
+const SIZES=[9,20,38];
+const CH=['--blue','--gold','--rust','--teal'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+let G={roster:[],mine:[],prog:{},lvl:''};
+try{const o=JSON.parse(localStorage.getItem('khat7')||'{}');
+if(o.best){G.prog['']={best:o.best,styles:o.styles||[],badges:o.badges||[],deco:o.deco,marks:o.marks,saved:o.saved};G.mine=o.mine||[]}
+else G=Object.assign(G,o)}catch(e){}
+G.roster=G.roster||[];G.mine=G.mine||[];G.prog=G.prog||{};G.levels=G.levels||[...new Set(G.roster.map(x=>x.l))];
+const newP=()=>({best:{},styles:[],badges:[]});
+let P=G.prog['']||(G.prog['']=newP());
+const save=()=>{try{localStorage.setItem('khat7',JSON.stringify(G))}catch(e){}};
+const S={name:'',sid:'',edit:false,del:'',st:0,mode:'name',item:'',color:'#2a5ba8',rb:false,sz:1,hist:[],hue:0,drawing:false,hollow:false,shadow:false,mk:'',rot:0,tash:true,L:[''],lh:0,fill:'none',bg:'#ffffff',frame:'none',stk:''};
+const g=$('#g'),c=$('#c'),gx=g.getContext('2d'),cx=c.getContext('2d');
+const lf=$('#lf'),ld=$('#ld'),lfr=$('#lfr'),fx=lf.getContext('2d'),dx=ld.getContext('2d'),frx=lfr.getContext('2d');
+let W=0,H=0,D=1;
+
+function show(n){['s1','s2','s3','s4','s5','s6'].forEach((id,i)=>{const e=$('#'+id);if(e)e.classList.toggle('hide',i+1!==n)});document.body.classList.toggle('cmp',n===3);window.scrollTo({top:0})}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+/* step 1: name */
+const uid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function renderS1(){const r=G.roster;
+$('#ered').classList.toggle('hide',!r.length);$('#ed').textContent=S.edit?'✓ تم':'✏️ تعديل الأسماء';
+$('#chips').innerHTML=r.length?r.map((x,i)=>`<button class="chip ${S.del===x.id?'del':''}" data-id="${x.id}" style="--c:${CH[i%4]}">${S.edit?(S.del===x.id?'حذف '+x.n+'؟ ✕':'✕ '+x.n):x.n}</button>`).join(''):NAMES.map((n,i)=>`<button class="chip" data-n="${n}" style="--c:${CH[i%4]}">${n}</button>`).join('')}
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+if(b.dataset.n){setName(b.dataset.n);return}
+const id=b.dataset.id;if(S.edit){if(S.del===id){G.roster=G.roster.filter(x=>x.id!==id);delete G.prog[id];wAll().then(a=>a.filter(r=>r.sid===id).forEach(r=>wDel(r.id)));S.del='';save()}else S.del=id;renderS1()}else pick(id)};
+$('#ed').onclick=()=>{S.edit=!S.edit;S.del='';renderS1()};
+$('#ok').onclick=()=>{const v=$('#nm').value.trim().slice(0,20);if(!v){$('#nm').focus();return}
+let st=G.roster.find(x=>x.n===v);if(!st){st={id:uid(),n:v};G.roster.push(st);save()}$('#nm').value='';pick(st.id)};
+$('#nm').onkeydown=e=>{if(e.key==='Enter')$('#ok').click()};
+function setName(n){S.sid='';S.name=n;P=G.prog['']||(G.prog['']=newP());S.mode='name';S.item=n;buildStyles();show(2)}
+function pick(id){const st=G.roster.find(x=>x.id===id);if(!st)return;S.sid=id;S.name=st.n;P=G.prog[id]||(G.prog[id]=newP());S.mode='name';S.item=S.name;buildStyles();show(2)}
+const home=()=>{S.edit=false;S.del='';renderS1();show(1)};
+$('#back1').onclick=$('#bst').onclick=home;
+$('#wipe').onclick=()=>{if(!S.wipe){S.wipe=true;$('#wipe').textContent='اضغط مرة أخرى للتأكيد: سيُمسح كل شيء';return}
+S.wipe=false;$('#wipe').textContent='🗑 مسح كل البيانات المحفوظة';try{localStorage.removeItem('khat7')}catch(e){}
+wClear();G={roster:[],mine:[],prog:{},lang:LG};P=G.prog['']=newP();S.sid='';S.name='';toast('مُسحت كل البيانات من هذا الجهاز');renderS1()};
+
+/* step 2: styles */
+function buildStyles(){
+$('#styles').innerHTML=ST.map((s,i)=>`<button class="sty" data-i="${i}" style="--c:${s[4]}"><span class="pv" style="font-family:'${s[2]}';font-weight:${s[3]}">${S.name}</span><small><b>${s[1]}</b></small><small>${s[5]}</small></button>`).join('')}
+$('#styles').onclick=e=>{const b=e.target.closest('.sty');if(b){S.st=+b.dataset.i;enter()}};
+
+/* studio */
+function key(){return S.mode==='name'?'n:'+S.name:S.item}
+function list(){return S.mode==='name'?[S.name]:S.mode==='letters'?LET:S.mode==='sent'?[...G.mine,...PRE]:WORDS}
+function text(){const t=S.mode==='name'?S.name:S.item;return S.tash?t:t.replace(/[\u064B-\u065F\u0670]/g,'')}
+async function enter(){
+const s=ST[S.st];if(!P.styles.includes(s[0])){P.styles.push(s[0]);save();award()}
+show(3);$('#who').textContent=S.name;S.mode=S.mode||'name';if(!S.item||S.mode==='name')S.item=S.name;
+renderTabs();renderItems();renderSb();renderTools();renderDeco();await redraw()}
+function renderTabs(){$('#srow').classList.toggle('hide',S.mode!=='sent');$('.trow').classList.toggle('stack',S.mode!=='name');$('#tg').textContent='التشكيل: '+(S.tash?'ظاهر':'مخفي');
+$('#tabs').innerHTML=[['name','اسمي'],['letters','الحروف'],['words','كلمات'],['sent','جمل']].filter(t=>t[0]!=='name'||S.name).map(t=>`<button class="tab ${S.mode===t[0]?'on':''}" data-m="${t[0]}">${t[1]}</button>`).join('')}
+$('#tabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.mode=m;S.item=m==='name'?S.name:list()[0];renderTabs();renderItems();redraw()};
+function stars(k){return '★'.repeat(P.best[k]||0)}
+function renderItems(){
+$('#items').innerHTML=list().map(x=>{const k=S.mode==='name'?'n:'+x:x;return `<button class="it ${S.mode==='sent'?'sn ':''}${x===S.item?'on':''}" data-x="${x}" style="font-family:'${ST[S.st][2]}'"><i>${stars(k)}</i>${x}</button>`}).join('')}
+$('#items').onclick=e=>{const b=e.target.closest('.it');if(b){S.item=b.dataset.x;renderItems();redraw()}};
+$('#ca').onclick=()=>{const v=$('#cs').value.trim();if(!v)return;G.mine=[v,...G.mine.filter(x=>x!==v)].slice(0,12);save();S.item=v;$('#cs').value='';renderItems();redraw()};
+$('#cs').onkeydown=e=>{if(e.key==='Enter')$('#ca').click()};
+$('#tg').onclick=()=>{S.tash=!S.tash;renderTabs();redraw()};
+function renderSb(){$('#sd').textContent=ST[S.st][1]+': '+ST[S.st][5];
+$('#sb').innerHTML=ST.map((s,i)=>`<button class="it ${i===S.st?'on':''}" data-i="${i}">${s[1]}</button>`).join('')}
+$('#sb').onclick=e=>{const b=e.target.closest('.it');if(b){S.st=+b.dataset.i;if(!P.styles.includes(ST[S.st][0])){P.styles.push(ST[S.st][0]);save();award()}renderSb();renderItems();redraw()}};
+function renderTools(){
+$('#szs').innerHTML=SIZES.map((z,i)=>`<button class="sz ${S.sz===i?'on':''}" data-z="${i}" aria-label="حجم القلم"><b style="width:${6+i*7}px;height:${6+i*7}px"></b></button>`).join('');
+$('#tools').innerHTML=COLS.map(x=>x==='rainbow'?`<button class="sw rb ${S.rb?'on':''}" data-c="rainbow" aria-label="قوس قزح"></button>`:`<button class="sw ${!S.rb&&S.color===x?'on':''}" style="background:${x}" data-c="${x}" aria-label="لون"></button>`).join('')}
+$('#tools').onclick=$('#szs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.c){S.rb=b.dataset.c==='rainbow';if(!S.rb)S.color=b.dataset.c;$('#ink').setAttribute('fill',S.rb?'#d9633f':S.color)}
+if(b.dataset.z)S.sz=+b.dataset.z;renderTools();if(S.fill==='solid'&&!S.brush)paintFill();renderDeco()};
+$('#pot').onclick=()=>{$('#pot').classList.remove('pulse');toast('القلم جاهز، ابدأ بالتتبّع')};
+
+async function redraw(){
+const f=ST[S.st];try{await document.fonts.load(`${f[3]} 80px "${f[2]}"`,text())}catch(e){}
+const w=$('#wrap').clientWidth;if(!w)return;
+D=Math.min(2,window.devicePixelRatio||1);W=w;const dsk=innerWidth>=1000,top=$('#wrap').getBoundingClientRect().top+scrollY,base=dsk?Math.max(260,Math.min(w*.62,innerHeight-top-150)):Math.max(230,Math.min(w*.56,innerHeight*.52));H=Math.round(base*(1+(wrapL(text()).length-1)*.4));
+$('#wrap').style.height=H+'px';
+[lf,g,c,ld,lfr].forEach(k=>{k.width=W*D;k.height=H*D;k.style.width=W+'px';k.style.height=H+'px';k.getContext('2d').setTransform(D,0,0,D,0,0)});
+S.hist=[];ghost();paintFill();paintFrame();wrap.style.backgroundColor=S.bg;$('#msg').textContent='';$('#nxt').classList.add('hide')}
+function wrapL(t){const w=t.trim().split(/\s+/),b=x=>x.replace(/[\u064B-\u065F\u0670]/g,'').length,L=b(t);if(L<=14||w.length<2)return[t];const n=Math.min(3,Math.ceil(L/16)),lim=Math.ceil(L/n)+2,out=[];let cur='';w.forEach(x=>{if(cur&&b(cur+' '+x)>lim&&out.length<n-1){out.push(cur);cur=x}else cur=cur?cur+' '+x:x});out.push(cur);return out}
+function fit(x,t){const f=ST[S.st];S.L=wrapL(t);x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';x.font=`${f[3]} 100px "${f[2]}"`;
+const ms=S.L.map(l=>x.measureText(l)),n=S.L.length,mw=Math.max(1,...ms.map(m=>m.width));
+const asc=Math.max(40,...ms.map(m=>m.actualBoundingBoxAscent||75)),desc=Math.max(5,...ms.map(m=>m.actualBoundingBoxDescent||25));
+const lh=Math.max(asc+desc+10,115),tot=asc+desc+(n-1)*lh;
+const fs=Math.min(100*W*.9/mw,100*H*.86/tot);const k=fs/100;
+S.lh=lh*k;S.y0=H/2-tot*k/2+asc*k;S.fs=fs;x.font=`${f[3]} ${fs}px "${f[2]}"`;return fs}
+function put(x,m){S.L.forEach((l,i)=>x[m](l,W/2,S.y0+i*S.lh))}
+function ghost(){gx.clearRect(0,0,W,H);if(S.fill!=='none'||S.hollow)return;fit(gx,text());gx.fillStyle='rgba(42,91,168,.15)';put(gx,'fillText');
+gx.setLineDash([9,7]);gx.lineWidth=2.5;gx.strokeStyle='rgba(22,38,58,.8)';gx.lineJoin='round';put(gx,'strokeText');gx.setLineDash([])}
+window.addEventListener('resize',()=>{if(!$('#s3').classList.contains('hide')&&Math.abs($('#wrap').clientWidth-W)>40)redraw()});
+
+/* inking */
+const wrap=$('#wrap'),pen=$('#pen');
+const pos=e=>{const r=wrap.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const lw=()=>Math.max(6,SIZES[S.sz]*W/900);
+function movePen(x,y){pen.style.transform=`translate(${x-4}px,${y-66}px)`}
+wrap.addEventListener('pointerdown',e=>{e.preventDefault();wrap.setPointerCapture(e.pointerId);
+const[x0,y0]=pos(e);if(S.stk||S.mk){snap();S.mk?markAt(x0,y0):stamp(x0,y0);return}snap();
+S.drawing=true;const[x,y]=pos(e);movePen(x,y);$('#pot').classList.remove('pulse');
+const t=S.t=S.brush?fx:cx;t.globalCompositeOperation=S.brush?'source-atop':'source-over';
+t.lineCap=t.lineJoin='round';t.lineWidth=S.brush?lw()*1.6:lw();t.strokeStyle=S.rb?`hsl(${S.hue},85%,50%)`:S.color;
+t.beginPath();t.moveTo(x,y);t.lineTo(x+.01,y);t.stroke();t.beginPath();t.moveTo(x,y)});
+wrap.addEventListener('pointermove',e=>{const[x,y]=pos(e);movePen(x,y);if(!S.drawing)return;
+const t=S.t;if(S.rb){S.hue=(S.hue+5)%360;t.strokeStyle=`hsl(${S.hue},85%,50%)`}
+t.lineTo(x,y);t.stroke();t.beginPath();t.moveTo(x,y)});
+['pointerup','pointercancel'].forEach(t=>wrap.addEventListener(t,()=>{S.drawing=false;fx.globalCompositeOperation='source-over';clearTimeout(prep.t);prep.t=setTimeout(prep,500)}));
+wrap.addEventListener('pointerleave',()=>{if(!S.drawing)pen.style.transform='translate(-100px,-100px)'});
+function snap(){if(S.hist.length>15)S.hist.shift();S.hist.push([cx.getImageData(0,0,c.width,c.height),dx.getImageData(0,0,ld.width,ld.height),fx.getImageData(0,0,lf.width,lf.height)])}
+$('#undo').onclick=()=>{const h=S.hist.pop();if(h){cx.putImageData(h[0],0,0);dx.putImageData(h[1],0,0);fx.putImageData(h[2],0,0)}};
+$('#clr').onclick=()=>{snap();cx.clearRect(0,0,W,H);dx.clearRect(0,0,W,H);$('#msg').textContent=''};
+
+/* scoring */
+function mask(lwid){const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d',{willReadFrequently:true});
+x.setTransform(D,0,0,D,0,0);fit(x,text());x.fillStyle=x.strokeStyle='#000';x.lineJoin='round';
+if(lwid){x.lineWidth=lwid;put(x,'strokeText')}put(x,'fillText');return x.getImageData(0,0,o.width,o.height).data}
+$('#chk').onclick=()=>{
+const ink=cx.getImageData(0,0,c.width,c.height).data,m=mask(0),m2=mask(34*D);
+let M=0,Mc=0,I=0,Io=0;
+for(let i=3;i<ink.length;i+=16){const inM=m[i]>100,has=ink[i]>60;
+if(inM){M++;if(has)Mc++}if(has){I++;if(m2[i]<=100)Io++}}
+if(!I){$('#msg').textContent='ابدأ بالكتابة فوق الخط المنقّط أولاً ✍️';return}
+const cov=Mc/M,prec=1-Io/I,sc=cov*.75+prec*.25;
+const n=sc>=.8?3:sc>=.55?2:sc>=.3?1:0;
+const words=['حاول مرة أخرى، غطِّ الحرف كاملاً','أحسنت! تابِعْ لتغطّي كل الحروف','رائع! قريب جداً من الكمال','مذهل! خطّ جميل 🌟'];
+$('#msg').innerHTML=`<span class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</span> ${words[n]}<br><small>تغطية ${Math.round(cov*100)}٪ · دقّة ${Math.round(prec*100)}٪</small>`;
+if(n>(P.best[key()]||0)){P.best[key()]=n;save();renderItems();award()}
+if(n>=1)$('#nxt').classList.remove('hide');capture(false)};
+$('#nxt').onclick=()=>{const l=list(),i=(l.indexOf(S.item)+1)%l.length;S.item=l[i];renderItems();redraw()};
+
+/* badges */
+const cnt=a=>a.filter(x=>P.best[x]>0).length;
+const BD=[['🖋️','القلم الأول','أكمل أي تتبّع بنجمة',()=>Object.values(P.best).some(v=>v>0)],
+['🌟','ريشة ذهبية','احصل على ثلاث نجوم',()=>Object.values(P.best).some(v=>v===3)],
+['👑','سيّد اسمه','ثلاث نجوم على اسمك',()=>Object.keys(P.best).some(k=>k[0]==='n'&&k[1]===':'&&P.best[k]===3)],
+['🔤','عشرة حروف','تتبّع ١٠ حروف',()=>cnt(LET)>=10],
+['📜','صانع كلمات','تتبّع ٣ كلمات',()=>cnt(WORDS)>=3],
+['🧭','رحّالة الخطوط','جرّب كل الخطوط',()=>P.styles.length>=ST.length],
+['🏆','سيّد الأبجدية','تتبّع الحروف الثمانية والعشرين',()=>cnt(LET)>=LET.length],
+['✍️','كاتب جمل','تتبّع ٣ جمل',()=>cnt(PRE)>=3],
+['🪶','فنّان التشكيل','ضع علامات التشكيل والزخارف',()=>!!P.marks],
+['🎨','فنّان مزخرف','لوّن حروفك وزيّنها بالأختام',()=>!!P.deco],
+['💾','صانع المعارض','احفظ عملك كصورة',()=>!!P.saved]];
+function award(){BD.forEach((b,i)=>{if(!P.badges.includes(i)&&b[3]()){P.badges.push(i);save();toast(`${b[0]} وسام جديد: ${b[1]}`)}})}
+function showProg(){$('#s4 h2').textContent=S.name?'إنجازات '+S.name:'إنجازاتي';const tot=Object.values(P.best).reduce((a,b)=>a+b,0);
+$('#tot').textContent=`مجموع نجومك: ${tot} ★ · الأوسمة: ${P.badges.length} من ${BD.length}`;
+$('#bds').innerHTML=BD.map((b,i)=>`<div class="bd ${P.badges.includes(i)?'':'lock'}"><div class="ic">${b[0]}</div><b>${b[1]}</b><small>${b[2]}</small></div>`).join('');show(4)}
+$('#pb').onclick=showProg;
+$('#back3').onclick=()=>{S.item?enter():show(1)};
+/* decorate */
+const FILLS=[['none','بدون','#fff'],['solid','لون القلم',null],['gold','ذهبي','linear-gradient(90deg,#f6e27a,#d9a441,#9c6b12)'],['rain','قوس قزح','linear-gradient(90deg,#e33,#fb3,#3c6,#39f,#93f)'],['sun','غروب','linear-gradient(90deg,#d9a441,#d9633f,#7d4fc8)'],['sea','بحر','linear-gradient(90deg,#169184,#2a5ba8)']];
+const BGS=['#ffffff','#fdf2d0','#dff1ee','#fbe0d6','#e8e0f7','#dbe8fb'];
+const FRS=[['none','بدون'],['gold','ذهبي'],['dbl','مزدوج'],['arab','زخرفة']];
+const STK=['⭐','🌙','🌸','🕌','🌿','✨','❤️','🕊️','🦋','🌟'];
+function renderDeco(){$('#dc').innerHTML=
+`<div class="dr"><b>لوّن بنفسك</b><button class="op ${S.brush?'on':''}" data-x="brush">🖌 فرشاة التلوين</button></div>
+<div class="dr"><b>تأثيرات</b><button class="op ${S.hollow?'on':''}" data-x="hollow">حرف مفرّغ</button><button class="op ${S.shadow?'on':''}" data-x="shadow">ظل</button></div>
+<div class="dr"><b>تلوين الحروف</b>${FILLS.map(x=>`<button class="op sq ${S.fill===x[0]?'on':''}" data-f="${x[0]}" title="${x[1]}" aria-label="${x[1]}" style="background:${x[2]||(S.rb?'linear-gradient(90deg,#e33,#fb3,#3c6,#39f,#93f)':S.color)}">${x[0]==='none'?'∅':''}</button>`).join('')}</div>
+<div class="dr"><b>الخلفية</b>${BGS.map(x=>`<button class="op sq ${S.bg===x?'on':''}" data-b="${x}" aria-label="لون الخلفية" style="background:${x}"></button>`).join('')}</div>
+<div class="dr"><b>الإطار</b>${FRS.map(x=>`<button class="op ${S.frame===x[0]?'on':''}" data-r="${x[0]}">${x[1]}</button>`).join('')}</div>
+<div class="dr"><b>التشكيل والزخارف</b>${MK.map(m=>`<button class="op mk ${S.mk===m[0]?'on':''}" data-m="${m[0]}" title="${m[1]}" aria-label="${m[1]}"><svg viewBox="${-m[3]/2} ${-m[4]/2} ${m[3]} ${m[4]}" width="34" height="34"><path d="${m[2]}" fill="currentColor" fill-rule="evenodd"/></svg></button>`).join('')}<button class="op" data-rot="-15" aria-label="تدوير">↺</button><button class="op" data-rot="15" aria-label="تدوير">↻</button><span class="note">الدوران: ${S.rot}° · الحجم يتناسب تلقائياً مع الكلمة، وتتحكم فيه أزرار حجم القلم</span></div>
+<div class="dr"><b>الأختام</b>${STK.map(x=>`<button class="op e ${S.stk===x?'on':''}" data-s="${x}" aria-label="ختم">${x}</button>`).join('')}</div>
+<p class="note">${S.brush?'وضع الفرشاة مفعّل: لوّن داخل الحروف بنفسك بالألوان في الأعلى، ولن يخرج اللون عن حدود الحرف. (تغيير «تلوين الحروف» يمسح تلوينك اليدوي.)':S.mk?'وضع التشكيل مفعّل: المس اللوحة لتضع العلامة، وأدِرها بالسهمين، واضغطها مرة أخرى للعودة إلى القلم.':S.stk?'وضع الأختام مفعّل: المس اللوحة لتضع الختم، واضغط الختم نفسه مرة أخرى للعودة إلى القلم.':'اختر ختماً ثم المس اللوحة لتزيّن عملك.'}</p>`}
+$('#dc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset;
+if(k.f){S.fill=(S.brush&&k.f==='none')?'base':k.f;paintFill()}
+if(k.x==='brush'){S.brush=!S.brush;if(S.brush){S.stk='';S.mk='';S.hollow=false;if(S.fill==='none')S.fill='base';paintFill()}}
+else if(k.x){S[k.x]=!S[k.x];paintFill()}
+if(k.b){S.bg=k.b;wrap.style.backgroundColor=S.bg}
+if(k.r){S.frame=k.r;paintFrame()}
+if(k.s!==undefined){S.stk=S.stk===k.s?'':k.s;if(S.stk){S.brush=false;S.mk=''}}
+if(k.m!==undefined){S.mk=S.mk===k.m?'':k.m;if(S.mk){S.stk='';S.brush=false}}
+if(k.rot)S.rot=(S.rot+ +k.rot+360)%360;
+P.deco=true;save();award();renderDeco();clearTimeout(prep.t);prep.t=setTimeout(prep,500)};
+function paintFill(){fx.clearRect(0,0,W,H);ghost();if(S.fill==='none'&&!S.hollow)return;fit(fx,text());
+const gr=(...cs)=>{const q=fx.createLinearGradient(W*.1,0,W*.9,0);cs.forEach((x,i)=>q.addColorStop(i/(cs.length-1),x));return q};
+const RB=['#e33','#fb3','#3c6','#39f','#93f'];const F=S.fill==='none'?'solid':S.fill;let st;
+if(F==='solid')st=S.rb?gr(...RB):S.color;
+else if(F==='rain')st=gr(...RB);
+else if(F==='base')st='#efe7d3';
+else if(F==='gold')st=gr('#f6e27a','#d9a441','#9c6b12');
+else if(F==='sun')st=gr('#d9a441','#d9633f','#7d4fc8');
+else if(F==='sea')st=gr('#169184','#2a5ba8');
+else{const p=document.createElement('canvas');p.width=p.height=14;const q=p.getContext('2d');
+if(F==='str'){q.fillStyle='#d9633f';q.fillRect(0,0,14,14);q.strokeStyle='#fff';q.lineWidth=4;q.beginPath();q.moveTo(-2,16);q.lineTo(16,-2);q.stroke()}
+else{q.fillStyle='#fff';q.fillRect(0,0,14,14);q.fillStyle='#7d4fc8';q.beginPath();q.arc(7,7,3.5,0,7);q.fill()}
+st=fx.createPattern(p,'repeat')}
+const sh=()=>{if(S.shadow){fx.shadowColor='rgba(0,0,0,.35)';fx.shadowBlur=10*D;fx.shadowOffsetX=3*D;fx.shadowOffsetY=5*D}};
+fx.save();fx.lineJoin='round';sh();
+if(S.hollow){fx.strokeStyle=st;fx.lineWidth=2*Math.max(3,W*.007);put(fx,'strokeText');
+fx.shadowColor='transparent';fx.globalCompositeOperation='destination-out';put(fx,'fillText')}
+else{fx.fillStyle=st;put(fx,'fillText')}
+fx.restore()}
+function star(x,ox,oy,r){x.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,rr=i%2?r*.55:r;x.lineTo(ox+rr*Math.cos(a),oy+rr*Math.sin(a))}x.closePath();x.fill()}
+function drawFrame(x,w,h,k){if(k==='none')return;x.save();x.lineJoin='round';x.strokeStyle='#d9a441';x.lineWidth=7;x.strokeRect(8,8,w-16,h-16);
+if(k!=='gold'){x.strokeStyle='#169184';x.lineWidth=2;x.strokeRect(20,20,w-40,h-40)}
+if(k==='arab'){x.fillStyle='#d9a441';[[20,20],[w-20,20],[20,h-20],[w-20,h-20]].forEach(p=>star(x,p[0],p[1],20));x.fillStyle='#169184';[[w/2,20],[w/2,h-20],[20,h/2],[w-20,h/2]].forEach(p=>star(x,p[0],p[1],10))}x.restore()}
+function paintFrame(){frx.clearRect(0,0,W,H);drawFrame(frx,W,H,S.frame)}
+function markAt(x,y){const m=MK.find(q=>q[0]===S.mk);if(!m)return;const sc=(S.fs||H*.3)*.04/48*[.7,1,1.45][S.sz];dx.save();dx.translate(x,y);dx.rotate(S.rot*Math.PI/180);dx.scale(sc,sc);dx.fillStyle=S.rb?`hsl(${S.hue=(S.hue+37)%360},85%,45%)`:S.color;dx.fill(MP[m[0]]||(MP[m[0]]=new Path2D(m[2])),'evenodd');dx.restore();P.marks=true;save();award()}
+function stamp(x,y){dx.save();dx.translate(x,y);dx.rotate((Math.random()-.5)*.5);dx.direction='ltr';dx.font=`${Math.max(22,(S.fs||H*.3)*.3*[.7,1,1.45][S.sz])}px serif`;dx.textAlign='center';dx.textBaseline='middle';dx.fillText(S.stk,0,0);dx.restore()}
+
+/* save + print */
+function compose(){const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');
+x.fillStyle=S.bg;x.fillRect(0,0,o.width,o.height);[lf,c,ld].forEach(k=>x.drawImage(k,0,0));
+x.setTransform(D,0,0,D,0,0);drawFrame(x,W,H,S.frame);
+return o}
+const dlFallback={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}};
+let DL=null,DLhost=false;
+async function getDL(){if(DL&&DLhost)return DL;try{const c=window.claude||(typeof claude!=='undefined'?claude:null);if(c){const d=await c.use('downloads');if(d){DL=d;DLhost=true}}}catch(e){}
+if(!DL)DL=dlFallback;$('#sv').classList.remove('hide');$('#pvs').classList.remove('hide');return DL}
+getDL();setTimeout(getDL,2500);
+const dlErr=e=>{const c=e&&e.code;if(c==='declined')return;
+toast(c==='rate_limited'?'انتظر لحظة ثم أعد المحاولة':c==='host_unavailable'?'هذا التطبيق لا يدعم الحفظ، افتح الصفحة في متصفح':c==='too_large'?'الملف كبير جداً، صدّر تلميذاً واحداً في كل مرة':'تعذّر الحفظ ('+(c||(e&&e.message)||'خطأ')+')')};
+async function saveImg(){if(!W)return;if(!await getDL()){toast('الحفظ غير متاح في هذا العرض');return}
+try{const b=await new Promise(r=>compose().toBlob(r,'image/png'));await DL.save({filename:'khat-art.png',data:b});P.saved=true;save();award();capture(true);toast('تم حفظ الصورة 💾')}
+catch(e){dlErr(e)}}
+$('#sv').onclick=$('#pvs').onclick=saveImg;
+$('#pr').onclick=()=>{if(!W)return;$('#pvi').src=compose().toDataURL('image/png');$('#pv').classList.remove('hide')};
+$('#pvx').onclick=()=>$('#pv').classList.add('hide');
+function prep(){if(!W)return;$('#psi').src=compose().toDataURL('image/png');$('#pst').textContent=''}
+window.addEventListener('beforeprint',prep);
+try{matchMedia('print').addEventListener('change',e=>{if(e.matches)prep()})}catch(e){}
+
+/* gallery (IndexedDB, local only) */
+let DB=null;const MEM=[];
+(async()=>{DB=await new Promise(r=>{try{const q=indexedDB.open('khatDB',1);q.onupgradeneeded=()=>q.result.createObjectStore('works',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);q.onblocked=()=>r(null)}catch(e){r(null)}})})();
+const rq=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const os=m=>DB.transaction('works',m).objectStore('works');
+async function wAll(){try{if(DB)return await rq(os('readonly').getAll())}catch(e){}return MEM.slice()}
+async function wGet(id){try{if(DB)return await rq(os('readonly').get(id))}catch(e){}return MEM.find(x=>x.id===id)}
+async function wPut(r){try{if(DB){await rq(os('readwrite').put(r));return}}catch(e){}const i=MEM.findIndex(x=>x.id===r.id);if(i<0)MEM.push(r);else MEM[i]=r}
+async function wDel(id){try{if(DB)await rq(os('readwrite').delete(id))}catch(e){}const i=MEM.findIndex(x=>x.id===id);if(i>=0)MEM.splice(i,1)}
+async function wClear(){try{if(DB)await rq(os('readwrite').clear())}catch(e){}MEM.length=0}
+async function capture(saved){if(!W)return;const o=compose();const b=await new Promise(r=>o.toBlob(r,'image/png'));if(!b)return;
+const t=document.createElement('canvas');t.width=360;t.height=Math.round(360*o.height/o.width);t.getContext('2d').drawImage(o,0,0,t.width,t.height);
+const txt=text(),sty=ST[S.st],id=`${S.sid||'g'}|${txt}|${sty[0]}`,old=await wGet(id);
+await wPut({id,sid:S.sid,name:S.name,text:txt,style:sty[1],ts:Date.now(),saved:!!saved||!!(old&&old.saved),blob:b,th:t.toDataURL('image/jpeg',.82)})}
+$('#gal').onclick=async()=>{if(!W)return;await capture(true);P.saved=true;save();award();toast('حُفظ في المعرض 🖼')};
+const stOf=r=>r.sid&&G.roster.find(x=>x.id===r.sid);
+const nameOf=r=>{const t=stOf(r);return t?t.n:(r.name||'بدون اسم')};
+let GL=[];
+async function items(){const lf=$('#gl').value,k=$('#gk').value;let a=await wAll();
+a=a.filter(r=>(k==='saved'?r.saved:true)&&(lf==='*'||(lf==='_'?!r.sid:r.sid===lf)));return a.sort((x,y)=>y.ts-x.ts)}
+async function renderG(){GL=await items();$('#gcount').textContent=GL.length+' إنتاج';
+$('#gg').innerHTML=GL.length?GL.map((r,i)=>`<figure class="gi"><img src="${r.th}" alt="${nameOf(r)}"><figcaption>${r.saved?'⭐ ':''}${nameOf(r)} · ${r.text}<br><small>${r.style}</small></figcaption><button class="btn" data-i="${i}">${S.gdel===i?'احذف؟':'✕'}</button></figure>`).join(''):'<div class="empty">لا توجد إنتاجات بعد. اضغط «تحقّق» بعد الكتابة، أو «حفظ في المعرض».</div>'}
+function openG(from){S.gfrom=from;S.gdel=-1;
+$('#gl').innerHTML=`<option value="*">كل التلاميذ</option>`+G.roster.map(x=>`<option value="${x.id}">${x.n}</option>`).join('')+`<option value="_">أسماء غير محفوظة</option>`;
+$('#gl').value=S.sid&&G.roster.some(x=>x.id===S.sid)?S.sid:'*';renderG();show(6)}
+$('#gb').onclick=()=>openG('s1');$('#gb2').onclick=()=>openG('s3');
+$('#gl').onchange=$('#gk').onchange=()=>{S.gdel=-1;renderG()};
+$('#gback').onclick=()=>S.gfrom==='s3'?show(3):home();
+$('#gg').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+if(S.gdel===i){await wDel(GL[i].id);S.gdel=-1;toast('حُذف الإنتاج')}else S.gdel=i;renderG()};
+async function needZip(){if(window.JSZip)return true;
+for(const u of ['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js']){
+await new Promise(r=>{const sc=document.createElement('script');sc.src=u;sc.onload=()=>r(1);sc.onerror=()=>r(0);document.head.appendChild(sc)});if(window.JSZip)return true}return false}
+$('#gx').onclick=async()=>{const a=await items();if(!a.length){toast('لا توجد إنتاجات للتصدير');return}
+if(!await getDL()){toast('التصدير غير متاح في هذا العرض، افتح الصفحة في المتصفح');return}
+toast('جارٍ تجهيز الملف…');
+if(!await needZip()){toast('تعذّر تحميل أداة الضغط، تحقق من الاتصال');return}
+const z=new JSZip(),seen={},cl=x=>(x||'').replace(/[\\/:*?"<>|\n]/g,' ').replace(/\s+/g,' ').trim().slice(0,40)||'x';
+a.forEach(r=>{const base=`${cl(nameOf(r))}/${cl(r.text)} - ${cl(r.style)}.png`;let f=base;
+if(seen[base]){seen[base]++;f=base.replace(/\.png$/,` (${seen[base]}).png`)}else seen[base]=1;z.file(f,r.blob)});
+try{const b=await z.generateAsync({type:'blob'});await DL.save({filename:'khat-works.zip',data:b});toast(`تم تصدير ${a.length} إنتاج ✅`)}
+catch(e){dlErr(e)}};
+renderS1();
+const TR={"ورشة الخط العربي":["Taller de caligrafía árabe","Atelier de calligraphie arabe","Arabic Calligraphy Workshop"],"سِحْرُ الخَطِّ العَرَبِيِّ":["La magia de la caligrafía árabe","La magie de la calligraphie arabe","The Magic of Arabic Calligraphy"],"🏅 إنجازاتي":["🏅 Mis logros","🏅 Mes réussites","🏅 My achievements"],"إنجازاتي":["Mis logros","Mes réussites","My achievements"],"🖼 المعرض":["🖼 Galería","🖼 Galerie","🖼 Gallery"],"اكتب ولوّن اسمك":["Escribe y colorea tu nombre","Écris et colorie ton nom","Write and colour your name"],"ابحث عن اسمك واضغط عليه، أو اكتبه:":["Busca tu nombre y púlsalo, o escríbelo:","Cherche ton nom et appuie dessus, ou écris-le :","Find your name and tap it, or type it:"],"اكتب اسمك هنا":["Escribe tu nombre aquí","Écris ton nom ici","Type your name here"],"اختيار":["Elegir","Choisir","Choose"],"✏️ تعديل الأسماء":["✏️ Editar nombres","✏️ Modifier les noms","✏️ Edit names"],"✓ تم":["✓ Hecho","✓ Terminé","✓ Done"],"🔒 الخصوصية":["🔒 Privacidad","🔒 Confidentialité","🔒 Privacy"],"كل الأسماء والنجوم والأعمال محفوظة في ذاكرة هذا المتصفح على هذا الجهاز فقط، ولا ترسلها الصفحة إلى أي مكان. مسح بيانات المتصفح يحذفها أيضاً.":["Todos los nombres, estrellas y trabajos se guardan solo en la memoria de este navegador, en este dispositivo. La página no los envía a ningún sitio. Borrar los datos del navegador también los elimina.","Tous les noms, étoiles et travaux sont enregistrés uniquement dans la mémoire de ce navigateur, sur cet appareil. La page ne les envoie nulle part. Effacer les données du navigateur les supprime aussi.","All names, stars and works are stored only in this browser’s memory on this device. The page never sends them anywhere. Clearing the browser data deletes them too."],"🗑 مسح كل البيانات المحفوظة":["🗑 Borrar todos los datos guardados","🗑 Effacer toutes les données enregistrées","🗑 Delete all saved data"],"اضغط مرة أخرى للتأكيد: سيُمسح كل شيء":["Pulsa otra vez para confirmar: se borrará todo","Appuie encore pour confirmer : tout sera effacé","Tap again to confirm: everything will be deleted"],"مُسحت كل البيانات من هذا الجهاز":["Se borraron todos los datos de este dispositivo","Toutes les données ont été effacées de cet appareil","All data was deleted from this device"],"اختر نوع الخط، فيتغيّر شكل اسمك":["Elige el estilo de letra y tu nombre cambiará de forma","Choisis le style d’écriture et la forme de ton nom changera","Choose a script style and your name changes shape"],"لكل خط شخصية: جرّب أكثر من واحد لتفتح وسام «رحّالة الخطوط». الخطوط المكتوب بجانبها «تقريبي» قريبة من الطراز وليست مطابقة له.":["Cada estilo tiene su personalidad: prueba varios para ganar la insignia «Viajero de estilos». Los marcados «aprox.» se parecen al estilo, pero no son idénticos.","Chaque style a sa personnalité : essaie-en plusieurs pour gagner le badge « Voyageur des styles ». Ceux marqués « approx. » ressemblent au style sans être identiques.","Every style has its own character: try several to unlock the “Style Traveller” badge. Those marked “approx.” resemble the style but aren’t exact."],"→ تغيير الاسم":["← Cambiar nombre","← Changer de nom","← Change name"],"خط النسخ":["Naskh","Naskh","Naskh"],"خط الرقعة":["Ruq’a","Ruqʿa","Ruq’ah"],"الخط الكوفي":["Cúfico","Coufique","Kufic"],"خط العناوين":["Títulos","Titres","Display"],"خط الأميري":["Amiri","Amiri","Amiri"],"خط النستعليق":["Nastaliq","Nastaliq","Nastaliq"],"خط عريض":["Negrita","Gras","Bold"],"الثلث (تقريبي)":["Zuluz (aprox.)","Thuluth (approx.)","Thuluth (approx.)"],"الديواني (تقريبي)":["Diwani (aprox.)","Diwani (approx.)","Diwani (approx.)"],"النسخ المشكول":["Naskh vocalizado","Naskh vocalisé","Vocalised Naskh"],"الأوضح للقراءة، وهو خط الكتب والمصاحف.":["El más legible: la letra de libros y coranes.","Le plus lisible : l’écriture des livres et des Corans.","The clearest to read: the script of books and Qur’ans."],"سريع ومختصر، وهو خط الكتابة اليدوية اليومية.":["Rápido y compacto: la letra de la escritura diaria a mano.","Rapide et compact : l’écriture manuscrite de tous les jours.","Quick and compact: the everyday handwriting script."],"هندسي بزوايا حادة، ومن أقدم الخطوط العربية.":["Geométrico, de ángulos rectos; uno de los estilos árabes más antiguos.","Géométrique, aux angles droits ; l’un des plus anciens styles arabes.","Geometric with sharp angles; one of the oldest Arabic scripts."],"عريض ومزخرف يناسب العناوين واللافتات.":["Grueso y decorativo, ideal para títulos y carteles.","Épais et décoratif, idéal pour les titres et les affiches.","Bold and decorative, good for titles and signs."],"نسخ كلاسيكي على طراز المطابع العربية القديمة.":["Naskh clásico al estilo de las antiguas imprentas árabes.","Naskh classique dans le style des anciennes imprimeries arabes.","Classic Naskh in the style of old Arabic printing presses."],"مائل رشيق، تُكتب به الفارسية والأردية.":["Inclinado y elegante; se usa para escribir persa y urdu.","Incliné et élégant ; utilisé pour écrire le persan et l’ourdou.","Slanted and graceful; used for Persian and Urdu."],"واضح وعريض، مناسب للمبتدئين.":["Claro y grueso, apto para principiantes.","Net et épais, adapté aux débutants.","Clear and bold, good for beginners."],"على طراز الثلث: حروف منحنية وامتدادات أنيقة.":["Al estilo Zuluz: letras curvas y trazos alargados elegantes.","Dans le style Thuluth : lettres courbes et élégants allongements.","Thuluth-style: curved letters and elegant extensions."],"زخرفي يقترب من الديواني: حروف متراصة وملتفّة.":["Decorativo, cercano al Diwani: letras apretadas y enroscadas.","Décoratif, proche du Diwani : lettres serrées et enroulées.","Decorative, close to Diwani: tightly packed, curling letters."],"نسخ تقليدي يُظهر الحركات والتشكيل بوضوح.":["Naskh tradicional que muestra con claridad las vocales y signos.","Naskh traditionnel qui montre clairement les voyelles et signes.","Traditional Naskh that shows the vowel marks clearly."],"→ الأسماء":["← Nombres","← Noms","← Names"],"اسمي":["Mi nombre","Mon nom","My name"],"الحروف":["Letras","Lettres","Letters"],"كلمات":["Palabras","Mots","Words"],"جمل":["Frases","Phrases","Sentences"],"اكتب جملتك هنا (حتى ٤٠ حرفاً)":["Escribe tu frase aquí (máx. 40 letras)","Écris ta phrase ici (40 lettres max.)","Type your sentence here (up to 40 letters)"],"أضف جملة":["Añadir frase","Ajouter la phrase","Add sentence"],"التشكيل: ظاهر":["Vocales: visibles","Voyelles : visibles","Vowel marks: shown"],"التشكيل: مخفي":["Vocales: ocultas","Voyelles : masquées","Vowel marks: hidden"],"خذ القلم":["Tomar el cálamo","Prendre le calame","Take the pen"],"خُذِ القَلَمَ":["Tomar el cálamo","Prendre le calame","Take the pen"],"حجم القلم":["Grosor del trazo","Taille du trait","Pen size"],"لون":["Color","Couleur","Colour"],"قوس قزح":["Arcoíris","Arc-en-ciel","Rainbow"],"↶ تراجع":["↶ Deshacer","↶ Annuler","↶ Undo"],"🗑 مسح":["🗑 Borrar","🗑 Effacer","🗑 Clear"],"✓ تحقّق":["✓ Comprobar","✓ Vérifier","✓ Check"],"التالي ←":["Siguiente →","Suivant →","Next →"],"💾 حفظ صورة":["💾 Guardar imagen","💾 Enregistrer l’image","💾 Save image"],"💾 حفظ الصورة":["💾 Guardar imagen","💾 Enregistrer l’image","💾 Save image"],"🖼 حفظ في المعرض":["🖼 Guardar en la galería","🖼 Enregistrer dans la galerie","🖼 Save to gallery"],"🖨 طباعة":["🖨 Imprimir","🖨 Imprimer","🖨 Print"],"🎨 تلوين وزخرفة عملك":["🎨 Colorea y decora tu trabajo","🎨 Colorie et décore ton travail","🎨 Colour and decorate your work"],"لوّن بنفسك":["Colorea tú","Colorie toi-même","Colour it yourself"],"🖌 فرشاة التلوين":["🖌 Pincel de color","🖌 Pinceau de coloriage","🖌 Colouring brush"],"تأثيرات":["Efectos","Effets","Effects"],"حرف مفرّغ":["Letra hueca","Lettre creuse","Hollow letter"],"ظل":["Sombra","Ombre","Shadow"],"تلوين الحروف":["Colorear letras","Colorier les lettres","Letter colour"],"بدون":["Ninguno","Aucun","None"],"لون القلم":["Color del trazo","Couleur du trait","Pen colour"],"ذهبي":["Dorado","Doré","Gold"],"غروب":["Atardecer","Coucher de soleil","Sunset"],"بحر":["Mar","Mer","Sea"],"الخلفية":["Fondo","Fond","Background"],"لون الخلفية":["Color de fondo","Couleur du fond","Background colour"],"الإطار":["Marco","Cadre","Frame"],"مزدوج":["Doble","Double","Double"],"زخرفة":["Ornamento","Ornement","Ornate"],"التشكيل والزخارف":["Vocales y ornamentos","Voyelles et ornements","Vowel marks & ornaments"],"تدوير":["Girar","Pivoter","Rotate"],"الأختام":["Sellos","Tampons","Stamps"],"ختم":["Sello","Tampon","Stamp"],"فتحة":["Fatha","Fatha","Fatha"],"فتحة عريضة":["Fatha ancha","Fatha large","Wide fatha"],"تنوين فتح":["Tanwin fatha","Tanwin fatha","Tanwin fatha"],"تنوين رفيع":["Tanwin fino","Tanwin fin","Thin tanwin"],"كسرة":["Kasra","Kasra","Kasra"],"ضمة":["Damma","Damma","Damma"],"ضمتان":["Dos dammas","Deux dammas","Double damma"],"شدّة":["Shadda","Chadda","Shadda"],"شدّة صغيرة":["Shadda pequeña","Petite chadda","Small shadda"],"سكون":["Sukun","Soukoun","Sukun"],"مدّة":["Madda","Madda","Madda"],"همزة":["Hamza","Hamza","Hamza"],"ألف خنجرية":["Alif suprascrita","Alif suscrit","Dagger alif"],"نقطة":["Punto","Point","Dot"],"نقطتان":["Dos puntos","Deux points","Two dots"],"ثلاث نقاط":["Tres puntos","Trois points","Three dots"],"نقطتان عموديتان":["Dos puntos verticales","Deux points verticaux","Two vertical dots"],"معيّن":["Rombo","Losange","Diamond"],"معيّنان":["Dos rombos","Deux losanges","Two diamonds"],"ثلاثة معيّنات":["Tres rombos","Trois losanges","Three diamonds"],"زخرفة ١":["Ornamento 1","Ornement 1","Ornament 1"],"زخرفة ٢":["Ornamento 2","Ornement 2","Ornament 2"],"زخرفة ٣":["Ornamento 3","Ornement 3","Ornament 3"],"زخرفة ٤":["Ornamento 4","Ornement 4","Ornament 4"],"ذيل قصير":["Cola corta","Queue courte","Short tail"],"ذيل طويل":["Cola larga","Queue longue","Long tail"],"اختر ختماً ثم المس اللوحة لتزيّن عملك.":["Elige un sello y toca la pizarra para decorar tu trabajo.","Choisis un tampon puis touche le tableau pour décorer ton travail.","Pick a stamp, then touch the board to decorate your work."],"وضع الأختام مفعّل: المس اللوحة لتضع الختم، واضغط الختم نفسه مرة أخرى للعودة إلى القلم.":["Modo sellos activo: toca la pizarra para poner el sello; pulsa el mismo sello otra vez para volver al cálamo.","Mode tampons actif : touche le tableau pour poser le tampon ; appuie de nouveau sur le même tampon pour revenir au calame.","Stamp mode is on: touch the board to place the stamp; tap the same stamp again to return to the pen."],"وضع التشكيل مفعّل: المس اللوحة لتضع العلامة، وأدِرها بالسهمين، واضغطها مرة أخرى للعودة إلى القلم.":["Modo vocales activo: toca la pizarra para poner la marca, gírala con las flechas y púlsala otra vez para volver al cálamo.","Mode voyelles actif : touche le tableau pour poser le signe, tourne-le avec les flèches et appuie de nouveau pour revenir au calame.","Vowel-mark mode is on: touch the board to place the mark, rotate it with the arrows, tap it again to return to the pen."],"وضع الفرشاة مفعّل: لوّن داخل الحروف بنفسك بالألوان في الأعلى، ولن يخرج اللون عن حدود الحرف. (تغيير «تلوين الحروف» يمسح تلوينك اليدوي.)":["Modo pincel activo: colorea dentro de las letras con los colores de arriba; el color no saldrá del contorno. (Cambiar «Colorear letras» borra tu coloreado a mano.)","Mode pinceau actif : colorie l’intérieur des lettres avec les couleurs du haut ; la couleur ne dépasse pas le contour. (Changer « Colorier les lettres » efface ton coloriage manuel.)","Brush mode is on: colour inside the letters with the colours above; the colour won’t leave the outline. (Changing “Letter colour” erases your hand colouring.)"],"القلم جاهز، ابدأ بالتتبّع":["El cálamo está listo, empieza a trazar","Le calame est prêt, commence à tracer","The pen is ready, start tracing"],"ابدأ بالكتابة فوق الخط المنقّط أولاً ✍️":["Primero escribe sobre la línea de puntos ✍️","Écris d’abord sur le tracé en pointillés ✍️","Start by writing over the dotted line first ✍️"],"حاول مرة أخرى، غطِّ الحرف كاملاً":["Inténtalo de nuevo: cubre toda la letra","Réessaie : couvre toute la lettre","Try again: cover the whole letter"],"أحسنت! تابِعْ لتغطّي كل الحروف":["¡Bien hecho! Sigue hasta cubrir todas las letras","Bravo ! Continue jusqu’à couvrir toutes les lettres","Well done! Keep going to cover every letter"],"رائع! قريب جداً من الكمال":["¡Genial! Casi perfecto","Super ! Presque parfait","Great! Almost perfect"],"مذهل! خطّ جميل 🌟":["¡Increíble! Qué bella caligrafía 🌟","Incroyable ! Quelle belle calligraphie 🌟","Amazing! Beautiful calligraphy 🌟"],"🖼 معرض الإنتاجات":["🖼 Galería de trabajos","🖼 Galerie des réalisations","🖼 Gallery of works"],"تُحفظ هنا نسخة من كل عمل تضغط عليه «تحقّق» أو «حفظ في المعرض»، على هذا الجهاز فقط. ⭐ تعني أنه محفوظ في المعرض.":["Aquí se guarda una copia de cada trabajo que compruebas con «Comprobar» o guardas en la galería, solo en este dispositivo. ⭐ significa guardado en la galería.","Une copie de chaque travail que tu vérifies ou enregistres dans la galerie est conservée ici, sur cet appareil uniquement. ⭐ signifie enregistré dans la galerie.","A copy of every work you check or save to the gallery is kept here, on this device only. ⭐ means saved to the gallery."],"كل التلاميذ":["Todos los alumnos","Tous les élèves","All students"],"أسماء غير محفوظة":["Nombres no guardados","Noms non enregistrés","Unsaved names"],"كل ما كُتب (مكتوب ومحفوظ)":["Todo lo escrito (escrito y guardado)","Tout ce qui a été écrit (écrit et enregistré)","Everything written (written and saved)"],"المحفوظة فقط":["Solo guardados","Enregistrés seulement","Saved only"],"التلميذ":["Alumno","Élève","Student"],"النوع":["Tipo","Type","Type"],"📦 تصدير الكل (ZIP)":["📦 Exportar todo (ZIP)","📦 Tout exporter (ZIP)","📦 Export all (ZIP)"],"→ رجوع":["← Volver","← Retour","← Back"],"لا توجد إنتاجات بعد. اضغط «تحقّق» بعد الكتابة، أو «حفظ في المعرض».":["Aún no hay trabajos. Pulsa «Comprobar» tras escribir, o «Guardar en la galería».","Aucune réalisation pour le moment. Appuie sur « Vérifier » après avoir écrit, ou « Enregistrer dans la galerie ».","No works yet. Tap “Check” after writing, or “Save to gallery”."],"عملك":["Tu trabajo","Ton travail","Your work"],"احذف؟":["¿Borrar?","Supprimer ?","Delete?"],"حُذف الإنتاج":["Trabajo eliminado","Réalisation supprimée","Work deleted"],"لا توجد إنتاجات للتصدير":["No hay trabajos para exportar","Aucune réalisation à exporter","No works to export"],"جارٍ تجهيز الملف…":["Preparando el archivo…","Préparation du fichier…","Preparing the file…"],"تعذّر تحميل أداة الضغط، تحقق من الاتصال":["No se pudo cargar la herramienta de compresión; revisa la conexión","Impossible de charger l’outil de compression ; vérifie la connexion","Couldn’t load the zip tool; check your connection"],"التصدير غير متاح في هذا العرض، افتح الصفحة في المتصفح":["La exportación no está disponible en esta vista; abre la página en el navegador","L’export n’est pas disponible dans cette vue ; ouvre la page dans le navigateur","Export isn’t available in this view; open the page in a browser"],"الحفظ غير متاح في هذا العرض":["Guardar no está disponible en esta vista","L’enregistrement n’est pas disponible dans cette vue","Saving isn’t available in this view"],"انتظر لحظة ثم أعد المحاولة":["Espera un momento y vuelve a intentarlo","Attends un instant puis réessaie","Wait a moment and try again"],"هذا التطبيق لا يدعم الحفظ، افتح الصفحة في متصفح":["Esta aplicación no permite guardar; abre la página en un navegador","Cette application ne permet pas l’enregistrement ; ouvre la page dans un navigateur","This app can’t save files; open the page in a browser"],"الملف كبير جداً، صدّر تلميذاً واحداً في كل مرة":["El archivo es demasiado grande; exporta un alumno cada vez","Le fichier est trop volumineux ; exporte un élève à la fois","The file is too large; export one student at a time"],"خطأ":["error","erreur","error"],"تم حفظ الصورة 💾":["Imagen guardada 💾","Image enregistrée 💾","Image saved 💾"],"حُفظ في المعرض 🖼":["Guardado en la galería 🖼","Enregistré dans la galerie 🖼","Saved to the gallery 🖼"],"للطباعة: استعمل زر «تصدير» (Export) ← PDF أعلى هذه الصفحة، ثم اطبع الملف. وعلى الهاتف يمكنك الضغط مطوّلاً على الصورة لحفظها.":["Para imprimir: usa el botón «Exportar» (Export) → PDF en la parte superior de esta página y luego imprime el archivo. En el móvil puedes mantener pulsada la imagen para guardarla.","Pour imprimer : utilise le bouton « Exporter » (Export) → PDF en haut de cette page, puis imprime le fichier. Sur téléphone, tu peux aussi appuyer longuement sur l’image pour l’enregistrer.","To print: use the “Export” button → PDF at the top of this page, then print the file. On a phone you can also long-press the image to save it."],"إغلاق":["Cerrar","Fermer","Close"],"→ العودة إلى الورشة":["← Volver al taller","← Retour à l’atelier","← Back to the workshop"],"علامات التشكيل والزخارف:":["Ornamentos y signos vocálicos:","Ornements et signes vocaliques :","Vowel marks and ornaments:"],"القلم الأول":["Primer trazo","Premier trait","First stroke"],"أكمل أي تتبّع بنجمة":["Completa un trazado con una estrella","Termine un tracé avec une étoile","Finish any tracing with a star"],"ريشة ذهبية":["Pluma dorada","Plume dorée","Golden quill"],"احصل على ثلاث نجوم":["Consigue tres estrellas","Obtiens trois étoiles","Earn three stars"],"سيّد اسمه":["Maestro de su nombre","Maître de son nom","Master of the name"],"ثلاث نجوم على اسمك":["Tres estrellas en tu nombre","Trois étoiles sur ton nom","Three stars on your name"],"عشرة حروف":["Diez letras","Dix lettres","Ten letters"],"تتبّع ١٠ حروف":["Traza 10 letras","Trace 10 lettres","Trace 10 letters"],"صانع كلمات":["Creador de palabras","Créateur de mots","Word maker"],"تتبّع ٣ كلمات":["Traza 3 palabras","Trace 3 mots","Trace 3 words"],"رحّالة الخطوط":["Viajero de estilos","Voyageur des styles","Style traveller"],"جرّب كل الخطوط":["Prueba todos los estilos","Essaie tous les styles","Try every style"],"سيّد الأبجدية":["Maestro del alfabeto","Maître de l’alphabet","Master of the alphabet"],"تتبّع الحروف الثمانية والعشرين":["Traza las 28 letras","Trace les 28 lettres","Trace all 28 letters"],"كاتب جمل":["Escritor de frases","Écrivain de phrases","Sentence writer"],"تتبّع ٣ جمل":["Traza 3 frases","Trace 3 phrases","Trace 3 sentences"],"فنّان التشكيل":["Artista de las vocales","Artiste des voyelles","Vowel-mark artist"],"ضع علامات التشكيل والزخارف":["Coloca signos vocálicos y ornamentos","Pose des signes vocaliques et des ornements","Place vowel marks and ornaments"],"فنّان مزخرف":["Artista decorador","Artiste décorateur","Decorating artist"],"لوّن حروفك وزيّنها بالأختام":["Colorea tus letras y decóralas con sellos","Colorie tes lettres et décore-les avec des tampons","Colour your letters and decorate them with stamps"],"صانع المعارض":["Creador de galerías","Créateur de galeries","Gallery maker"],"احفظ عملك كصورة":["Guarda tu trabajo como imagen","Enregistre ton travail comme image","Save your work as an image"]};
+const PT=[[/^حذف (.+)؟ ✕$/,["¿Eliminar $1? ✕", "Supprimer $1 ? ✕", "Delete $1? ✕"]],[/^إنجازات (.+)$/,["Logros de $1", "Réussites de $1", "$1’s achievements"]],[/^مجموع نجومك: (\d+) ★ · الأوسمة: (\d+) من (\d+)$/,["Tus estrellas: $1 ★ · Insignias: $2 de $3", "Tes étoiles : $1 ★ · Badges : $2 sur $3", "Your stars: $1 ★ · Badges: $2 of $3"]],[/^(\d+) إنتاج$/,["$1 trabajos", "$1 réalisations", "$1 works"]],[/^تم تصدير (\d+) إنتاج ✅$/,["Exportados $1 trabajos ✅", "$1 réalisations exportées ✅", "Exported $1 works ✅"]],[/^الدوران: (\d+)° · الحجم يتناسب تلقائياً مع الكلمة، وتتحكم فيه أزرار حجم القلم$/,["Giro: $1° · El tamaño se adapta a la palabra y se controla con los botones de grosor", "Rotation : $1° · La taille s’adapte au mot et se règle avec les boutons de taille du trait", "Rotation: $1° · Size adapts to the word and follows the pen-size buttons"]],[/^تغطية (\d+)٪ · دقّة (\d+)٪$/,["Cobertura $1% · Precisión $2%", "Couverture $1 % · Précision $2 %", "Coverage $1% · Accuracy $2%"]],[/^(\S+) وسام جديد: (.+)$/,["$1 Nueva insignia: $2", "$1 Nouveau badge : $2", "$1 New badge: $2"]],[/^تعذّر الحفظ \((.*)\)$/,["No se pudo guardar ($1)", "Échec de l’enregistrement ($1)", "Could not save ($1)"]],[/^((?:خط|الخط|النسخ|الثلث|الديواني)[^:]*): (.+)$/,["$1: $2", "$1 : $2", "$1: $2"]]];
+const LI={es:0,fr:1,en:2},AR=/[\u0600-\u06FF]/;let LG='ar';
+const ORIG=new WeakMap(),LAST=new WeakMap(),OA=new WeakMap(),LA=new WeakMap(),AT=['placeholder','title','aria-label','alt'];
+function tr(str,po){if(LG==='ar')return str;const k=str.trim(),i=LI[LG];
+if(!po&&TR[k])return str.replace(k,()=>TR[k][i]);
+for(const[re,out]of PT){const m=k.match(re);if(m)return str.replace(k,()=>out[i].replace(/\$(\d)/g,(_,n)=>tr(m[n])))}return str}
+function skipK(n){const p=n.parentElement;if(!p||p.closest('script,style,#items,.pv,textarea'))return 2;return(p.closest('#chips')||p.tagName==='FIGCAPTION')?1:0}
+function doText(n){const sk=skipK(n);if(sk===2)return;
+if(!ORIG.has(n)){if(!AR.test(n.nodeValue))return;ORIG.set(n,n.nodeValue)}else if(LAST.has(n)&&n.nodeValue!==LAST.get(n))ORIG.set(n,n.nodeValue);
+const o=ORIG.get(n),v=LG==='ar'?o:tr(o,sk===1);if(n.nodeValue!==v)n.nodeValue=v;LAST.set(n,v)}
+function doAttr(e,a){const v=e.getAttribute(a);if(v==null)return;let m=OA.get(e),l=LA.get(e);if(!m){m={};l={};OA.set(e,m);LA.set(e,l)}
+if(!(a in m)){if(!AR.test(v))return;m[a]=v}else if(a in l&&v!==l[a])m[a]=v;
+const nv=LG==='ar'?m[a]:tr(m[a]);if(v!==nv)e.setAttribute(a,nv);l[a]=nv}
+function scan(r){if(r.nodeType===3){doText(r);return}if(r.nodeType!==1&&r.nodeType!==9)return;
+const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode())doText(n);
+const els=r.nodeType===1?[r,...r.querySelectorAll('[placeholder],[title],[aria-label],[alt]')]:r.querySelectorAll('[placeholder],[title],[aria-label],[alt]');
+els.forEach(e=>AT.forEach(a=>doAttr(e,a)))}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')doText(m.target);else if(m.type==='attributes')doAttr(m.target,m.attributeName);else m.addedNodes.forEach(scan)}})
+.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
+function setLang(l){LG=LI[l]!==undefined?l:'ar';document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';G.lang=LG;save();$('#lang').value=LG;scan(document.documentElement)}
+$('#lang').onchange=e=>setLang(e.target.value);
+setLang(G.lang||'ar');
+</script>
+</body>
+</html>
