@@ -348,9 +348,9 @@ main{padding-top:14px}
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/"/g,'&quot;');
 const strip=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,'');
-const TABS={letters:'الحروف',stories:'القصص',sentences:'الجمل'};
-const ROUTES={letters:()=>lettersGrid(),stories:()=>storyList(),sentences:()=>sentenceList()};
-let L=[],S=[],T=[],M={},tab='letters',audio;
+const TABS={stories:'القصص',tales:'الحكايات'};
+const ROUTES={stories:()=>storyList(),tales:()=>{app.innerHTML='<div class="card c"><div class="big">📚</div><h2>الحكايات</h2><p class="sub">سيتم إضافة الحكايات قريباً.</p></div>'}};
+let L=[],S=[],T=[],M={},tab='stories',audio;
 
 function tts(t,l){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l||'ar';u.rate=.8;speechSynthesis.speak(u)}
 function say(t,l){
@@ -406,14 +406,14 @@ function sentenceList(){
 
 Promise.all([...['letters','stories','sentences'].map(n=>fetch(`content/${n}.json`).then(r=>r.json())),
   fetch('content/sounds/manifest.json').then(r=>r.json()).catch(()=>({}))])
- .then(([a,b,c,m])=>{L=a;S=b;T=c;M=m;go(window.START||'letters');window.AFTER&&window.AFTER()})
+ .then(([a,b,c,m])=>{L=a;S=b;T=c;M=m;go(window.START||'stories');window.AFTER&&window.AFTER()})
  .catch(()=>{app.innerHTML='<div class="err">تعذّر تحميل المحتوى. افتح الصفحة عبر خادم ويب (مثل GitHub Pages) وليس بالنقر المزدوج على الملف.</div>'});
 nav();
 </script>
 <script src="modules.js"></script>
 <script>
 (function(){var q=new URLSearchParams(location.search),t=q.get('t'),s=q.get('s');
-var SEC={arabic:['letters','stories','sentences'],games:['games']}[t];
+var SEC={arabic:['stories','tales'],games:['games']}[t];
 if(SEC){Object.keys(TABS).forEach(function(k){if(SEC.indexOf(k)<0)delete TABS[k]});
 window.START=SEC.indexOf(s)>=0?s:SEC[0];
 var ar=t=='arabic';var g=q.get('g');if(t=='games'&&GAMES.some(function(x){return x[0]==g}))window.AFTER=function(){play(g,0,0)};
