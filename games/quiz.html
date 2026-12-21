@@ -241,7 +241,29 @@ input[type=text]:focus{border-color:var(--color-teal-500);outline:3px solid var(
 #quiz .ans .card.no{background:#fbe7e3;border-color:var(--red);opacity:.7}
 .opt b{color:var(--color-teal-600)}
 
-</style><style id="split">nav[role=tablist]{display:none!important}#act{display:none!important}</style><link rel="stylesheet" href="../shared/sbnav.css"><script src="../shared/sbnav.js"></script></head>
+</style><style id="split">nav[role=tablist]{display:none!important}#act{display:none!important}</style><link rel="stylesheet" href="../shared/sbnav.css"><script src="../shared/sbnav.js"></script><style id="ui6-emerald">
+/* ui6: emerald + gold Moroccan identity (same override layer as homepage; markup/JS untouched) */
+:root{
+--color-teal-500:#0e7c5f;--color-teal-600:#0a644c;--color-teal-link:#0a6b50;--color-teal-tint:#eef6f1;
+--color-navy-900:#07382a;--color-navy-800:#0b4634;
+--color-gold-500:#bf9426;--color-gold-700:#856208;--color-gold-100:#f7eed3;--color-gold-200:#e7d29a;
+--color-warm-50:#fbf9f2;--color-border:#e3e7dd;--color-border-header:#e8e2d2;
+--color-text:#37423d;--color-text-muted:#4d5a53;--color-text-nav:#3d4a43;--color-footer-text:#cfe3d8;
+--color-bg-hero:linear-gradient(180deg,#fdfbf4 0%,#eef6f1 55%,#fbf9f2 100%);
+--color-bg-card:#ffffff;--color-focus-ring:rgba(14,124,95,.5);
+--shadow-button-primary:0 8px 20px rgba(14,124,95,.28);
+--shadow-button-secondary:0 2px 8px rgba(7,56,42,.08);
+--shadow-tile:0 2px 10px rgba(7,56,42,.07);
+--shadow-media:0 14px 40px rgba(7,56,42,.16);
+}
+::selection{background:var(--color-gold-200,#e7d29a);color:#07382a}
+a:focus-visible,button:focus-visible{outline:3px solid #0e7c5f;outline-offset:3px}
+.sbn-strip{background:linear-gradient(90deg,#07382a,#0b4634);border-bottom-color:#bf9426}
+.gwbar,.bar{background:linear-gradient(90deg,#07382a,#0b4634)!important}
+@media(max-width:640px){:root{--gutter-page:1rem;--gap-cards:1rem}}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}}
+</style>
+</head>
 <body>
 <header>
 <div class="hearts" aria-hidden="true">
