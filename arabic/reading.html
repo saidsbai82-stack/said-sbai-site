@@ -378,8 +378,8 @@ var by={},KEY={};C.forEach(function(L){by[L.c==='أ'?'ا':L.c]=L;KEY[L.k]=L});
 var TXT={};C.forEach(function(L){['h','m','t','y'].forEach(function(k){L.s[k].forEach(function(it){if(!TXT[it.t])TXT[it.t]=it.au||it.i})})});C.forEach(function(L){L.s.w.forEach(function(it){(it.p||[]).forEach(function(p,n){if(it.sy&&it.sy[n]&&!TXT[p])TXT[p]=it.sy[n]})})});
 var AL=ORDER.split('').map(function(ch){return by[ch]}).filter(Boolean);
 var $=function(s){return document.querySelector(s)},app=$('#app');
-var LVN=['','الحروف','الحركات والمدود','المقاطع والكلمات','الجمل','الحروف مع التنوين','كلمات فيها تنوين'];
-var LVT=['','التعرّف على الحروف','الحركات والمدود والتنوين والشدّة','المقاطع والكلمات','قراءة الجمل','قراءة الحروف مع التنوين','كلمات فيها تنوين'];
+var LVN=['','قراءة الحروف','قراءة المقاطع الصوتية','قراءة الكلمات','قراءة الجمل','قراءة النصوص'];
+var LVT=LVN;
 /* audio */
 var A=new Audio(),tok=0,hlEl=null;
 function src(id){return id.indexOf('/')>=0?id:AU+id+'.mp3'}
@@ -389,7 +389,7 @@ function play(id,el,cb){stop();var t=tok;hl(el);A.src=src(id);A.onended=A.onerro
 function seq(list){stop();var t=tok,i=0;(function nx(){if(t!=tok)return;if(i>=list.length){hl(null);return}var s=list[i++];hl(s.el);if(!s.id){setTimeout(nx,550);return}A.src=src(s.id);A.onended=A.onerror=function(){if(t==tok)setTimeout(nx,s.gap||250)};var p=A.play();if(p&&p.catch)p.catch(function(){if(t==tok)setTimeout(nx,300)})})()}
 /* state + routing (hash keeps browser back/forward working) */
 var st={lv:1,k:AL[0].k},prevLv=0,inner=false;
-function parse(){var m=/^#(\d)(?:-(\w+))?$/.exec(location.hash||'');st.lv=m&&+m[1]>=1&&+m[1]<=6?+m[1]:1;if(m&&m[2]&&KEY[m[2]])st.k=m[2]}
+function parse(){var m=/^#(\d)(?:-(\w+))?$/.exec(location.hash||'');st.lv=m&&+m[1]>=1&&+m[1]<=5?+m[1]:1;if(m&&m[2]&&KEY[m[2]])st.k=m[2]}
 function go(lv,k){var h='#'+lv+(k?'-'+k:'');if(location.hash===h)render();else location.hash=h}
 function chips(){return '<div class="chips">'+AL.map(function(L){return '<button data-k="'+L.k+'" class="'+(L.k==st.k?'on':'')+'" aria-label="'+L.n+'">'+L.c+'</button>'}).join('')+'</div>'}
 function step(d){var i=AL.indexOf(KEY[st.k])+d;i=(i+AL.length)%AL.length;go(st.lv,AL[i].k)}
@@ -397,23 +397,37 @@ function nav(){return '<div class="row" style="margin-top:.8rem"><button class="
 function tiles(a){return '<div class="tl">'+a.map(function(it){return '<button data-p="'+(it.au||it.i)+'">'+it.t+'</button>'}).join('')+'</div>'}
 function secH(t,idx){return '<h3 class="sec">'+t+'<button class="pill" data-seq="'+idx+'">🔊 استمع للكل</button></h3>'}
 var SEQ=[];
-function r1(){var L=KEY[st.k],c=L.c==='أ'?'ا':L.c,nj=NJ.indexOf(c)>=0;
- var F=[['منفصل',c],['أول الكلمة',nj?null:c+Z],['وسط الكلمة',nj?null:Z+c+Z],['آخر الكلمة',Z+c]];
- app.innerHTML=chips()+'<div class="card c"><div class="big">'+L.c+'</div><h2 style="margin:.2rem 0">'+L.n+'</h2><p class="sub">'+(L.ty=='s'?'حرف شمسي':'حرف قمري')+(nj?' · لا يتصل بما بعده':'')+'</p>'+
- '<button class="pill" data-p="'+(L.s.h[0].au||L.s.h[0].i)+'">🔊 استمع إلى النطق</button>'+
- '<h3 class="sec" style="justify-content:center">أشكال الحرف</h3><div class="tl" style="max-width:34rem;margin:auto">'+
- F.map(function(f){return '<div class="card" style="margin:0;padding:.6rem;text-align:center"><div style="font:var(--fw-bold) 2.6rem/1.4 var(--font-heading);color:var(--color-teal-600);min-height:3.6rem">'+(f[1]||'—')+'</div><div class="sub" style="margin:0">'+f[0]+'</div></div>'}).join('')+'</div>'+nav()+'</div>'}
-function r2(){var L=KEY[st.k],sh=L.s.y.filter(function(it){return /-syl-sh\d$/.test(it.i)});
- SEQ=[L.s.h,L.s.m,L.s.t,sh];
- app.innerHTML=chips()+'<div class="card"><div class="row"><h2 style="margin:0">'+L.c+' · '+L.n+'</h2><span class="sub" style="margin:0">اضغط على أي مربع لتسمعه</span></div>'+
- secH('الحركات القصيرة: الفتحة والضمة والكسرة',0)+tiles(L.s.h)+secH('المدود الطويلة: الألف والواو والياء',1)+tiles(L.s.m)+secH('التنوين',2)+tiles(L.s.t)+secH('الحرف المشدّد',3)+tiles(sh)+nav()+'</div>'}
-function r3(){var L=KEY[st.k],Y=L.s.y;
+var TK={};(window.TAN||[]).forEach(function(T){TK[T.k]=T});
+function T5(a){return '../'+a}
+var TNM={fath:'تنوين الفتح',damm:'تنوين الضم',kasr:'تنوين الكسر'};
+function tilesP(a){return '<div class="tl">'+a.map(function(it){return '<button data-p="'+it.p+'">'+it.t+'</button>'}).join('')+'</div>'}
+/* level 1: letter -> name, short vowels + shadda, long vowels, tanween */
+function r1(){var L=KEY[st.k],T=TK[st.k],ks=['fath','damm','kasr'],
+ sh=L.s.y.filter(function(it){return /-syl-sh\d$/.test(it.i)}),
+ tn=T?ks.map(function(k){return {i:T5(T.f[k].a),p:T5(T.f[k].a),t:T.f[k].t}}):[];
+ SEQ=[L.s.h,sh,L.s.m,tn];
+ app.innerHTML=chips()+'<div class="card c"><div class="big">'+L.c+'</div><h2 style="margin:.2rem 0">'+L.n+'</h2><p class="sub">'+(L.ty=='s'?'حرف شمسي':'حرف قمري')+'</p>'+
+ '<button class="pill" data-p="../audio/alifba/names/'+L.k+'.mp3">🔊 اسم الحرف</button></div>'+
+ '<div class="card"><div class="row"><h2 style="margin:0">'+L.c+' · '+L.n+'</h2><span class="sub" style="margin:0">اضغط على أي مربع لتسمعه</span></div>'+
+ secH('الحرف مع الحركات القصيرة: الفتحة والضمة والكسرة',0)+tiles(L.s.h)+
+ secH('الحرف مع التضعيف (الشدّة)',1)+tiles(sh)+
+ secH('الحرف مع الحركات الطويلة: الألف والواو والياء',2)+tiles(L.s.m)+
+ (tn.length?secH('الحرف مع التنوين',3)+tilesP(tn):'')+nav()+'</div>'}
+/* level 2: syllables */
+function r2(){var L=KEY[st.k],Y=L.s.y;
  var g=[['مقاطع ساكنة',/-syl-s\d$/],['مقاطع مشدّدة',/-syl-sh\d$/],['مع «ال» التعريف',/-syl-(shm|q)\d$/]];
- var h=chips()+'<div class="card"><div class="row"><h2 style="margin:0">'+L.c+' · '+L.n+'</h2><span class="sub" style="margin:0">اضغط لتسمع · «تهجَّ» لسماع المقاطع</span></div>';
+ var h=chips()+'<div class="card"><div class="row"><h2 style="margin:0">'+L.c+' · '+L.n+'</h2><span class="sub" style="margin:0">اضغط على المقطع لتسمعه</span></div>';
  g.forEach(function(x){var a=Y.filter(function(it){return x[1].test(it.i)});if(a.length)h+='<div class="sub">'+x[0]+'</div>'+tiles(a)});
- h+='<h3 class="sec">الكلمات</h3><div class="wl">'+L.s.w.map(function(it,n){
+ app.innerHTML=h+nav()+'</div>'}
+/* level 3: words (+ the word with tanween from alifba-2) */
+function tword(X){var w=X.w,n=window.TAN.indexOf(X);
+ return '<div class="wc" data-tw="'+n+'">'+(w.im?'<img src="../'+w.im+'" alt="" loading="lazy">':'<div style="font-size:4rem;line-height:1.6">'+w.em+'</div>')+
+ '<button class="wb" data-p="'+T5(w.a)+'">'+w.t+'</button><div class="sub" style="margin:0;text-align:center">'+w.m+'</div><div class="pt">'+w.s.map(function(y){return '<span>'+y.t+'</span>'}).join('')+'</div><button class="pill" data-tsp="'+n+'">🔤 تهجَّ</button></div>'}
+function r3(){var L=KEY[st.k],T=TK[st.k];
+ var h=chips()+'<div class="card"><div class="row"><h2 style="margin:0">'+L.c+' · '+L.n+'</h2><span class="sub" style="margin:0">اضغط على الكلمة لتسمعها · «تهجَّ» لسماع المقاطع</span></div><h3 class="sec">الكلمات</h3><div class="wl">'+L.s.w.map(function(it,n){
   return '<div class="wc" data-w="'+n+'">'+(it.im?'<img src="'+it.im+'" alt="" loading="lazy">':'')+
-  '<button class="wb" data-p="'+(it.au||it.i)+'">'+it.t+'</button>'+(it.p?'<div class="pt">'+it.p.map(function(p){return '<span>'+p+'</span>'}).join('')+'</div><button class="pill" data-sp="'+n+'">🔤 تهجَّ</button>':'')+'</div>'}).join('')+'</div>'+nav()+'</div>';
+  '<button class="wb" data-p="'+(it.au||it.i)+'">'+it.t+'</button>'+(it.p?'<div class="pt">'+it.p.map(function(p){return '<span>'+p+'</span>'}).join('')+'</div><button class="pill" data-sp="'+n+'">🔤 تهجَّ</button>':'')+'</div>'}).join('')+
+  (T&&!L.s.w.some(function(it){return it.t===T.w.t})?tword(T):'')+'</div>'+nav()+'</div>';
  app.innerHTML=h}
 var SENT=null;
 function r4(){app.innerHTML='<div class="card"><h2 style="margin-top:0">اقرأ الجمل واستمع إليها</h2><div id="sl" class="sl">جارٍ التحميل…</div></div>';
@@ -421,29 +435,13 @@ function r4(){app.innerHTML='<div class="card"><h2 style="margin-top:0">اقرأ
  if(SENT)return draw();
  Promise.all([fetch('../brotes/content/sentences.json').then(function(r){return r.json()}),fetch('../brotes/content/sounds/manifest.json').then(function(r){return r.json()})]).then(function(r){
   SENT=r[0].map(function(s){var f=r[1][s.text];return {text:s.text,emoji:s.emoji,f:f?'../brotes/content/sounds/'+f:null}});if(st.lv==4)draw()}).catch(function(){$('#sl').textContent='تعذّر تحميل الجمل.'})}
-/* ---- level 5: letters with tanween (content from alifba-2) ---- */
-var TK={};(window.TAN||[]).forEach(function(T){TK[T.k]=T});
-function T5(a){return '../'+a}
-var TNM={fath:'تنوين الفتح',damm:'تنوين الضم',kasr:'تنوين الكسر'};
-function r5(){var T=TK[st.k]||window.TAN[0],ks=['fath','damm','kasr'];
- SEQ=[ks.map(function(k){return {i:T5(T.f[k].a)}})];
- var big=ks.map(function(k){return '<button data-p="'+T5(T.f[k].a)+'" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:8rem"><span style="font:var(--fw-bold) 3.4rem/1.3 var(--font-heading)">'+T.f[k].t+'</span><small style="font:var(--fw-medium) .9rem/1.2 var(--font-sans);color:var(--color-text-muted)">'+TNM[k]+'</small></button>'}).join('');
- var all='<h3 class="sec">كل الحروف مع التنوين</h3><div class="sc"><table><tr><th>الحرف</th><th>'+TNM.fath+'</th><th>'+TNM.damm+'</th><th>'+TNM.kasr+'</th></tr>'+window.TAN.map(function(X){return '<tr><td><b>'+X.c+'</b></td>'+ks.map(function(k){return '<td><button data-p="'+T5(X.f[k].a)+'" style="min-width:4rem;min-height:3rem;font-size:1.6rem">'+X.f[k].t+'</button></td>'}).join('')+'</tr>'}).join('')+'</table></div>';
- app.innerHTML=chips()+'<div class="card c"><div class="big">'+T.c+'</div><h2 style="margin:.2rem 0">'+T.n+'</h2><p class="sub">اضغط على أي مربع لتسمع التنوين</p>'+
- '<div class="tl" style="max-width:36rem;margin:auto;grid-template-columns:repeat(3,1fr)">'+big+'</div>'+
- '<div class="row" style="justify-content:center;margin-top:.8rem"><button class="pill" data-tseq="1">🔊 استمع للكل</button></div>'+nav()+'</div><div class="card">'+all+'</div>'}
-/* ---- level 6: words with tanween ---- */
-function r6(){
- app.innerHTML='<div class="card"><div class="row"><h2 style="margin:0">كلمات فيها تنوين</h2><span class="sub" style="margin:0">اضغط على الكلمة لتسمعها · «تهجَّ» لسماع المقاطع</span></div><div class="wl" style="margin-top:.8rem">'+window.TAN.map(function(X,n){var w=X.w;
-  return '<div class="wc" id="tw-'+X.k+'" data-tw="'+n+'">'+(w.im?'<img src="../'+w.im+'" alt="" loading="lazy">':'<div style="font-size:4rem;line-height:1.6">'+w.em+'</div>')+
-  '<button class="wb" data-p="'+T5(w.a)+'">'+w.t+'</button><div class="sub" style="margin:0;text-align:center">'+w.m+'</div><div class="pt">'+w.s.map(function(y){return '<span>'+y.t+'</span>'}).join('')+'</div><button class="pill" data-tsp="'+n+'">🔤 تهجَّ</button></div>'}).join('')+'</div>'+'</div>';
- var cur=document.getElementById('tw-'+st.k);if(cur&&location.hash.indexOf('-')>0)setTimeout(function(){cur.scrollIntoView({block:'center'})},60)}
+function r5(){app.innerHTML='<div class="card" style="text-align:center"><div class="big">📝</div><h2 style="margin:.2rem 0">قراءة النصوص</h2><p class="sub">نصوص قصيرة للقراءة والفهم مع الاستماع والأسئلة.</p><a class="bt o" href="nqra-wa-nafham.html" style="text-decoration:none">ابدأ قراءة النصوص</a></div>'}
 /* render */
 var host=$('#p-read'),strip=SBNav.mountStrip({host:host,target:host,onBack:function(){if(inner)history.back();else SBNav.back('../index.html#arabic')}});
 function crumbs(){var it=SBNav.trail('arabic');it.push({t:'القراءة',fn:function(){go(1)}});it.push({t:LVT[st.lv]});strip.setCrumbs(it)}
 function render(){stop();parse();document.querySelectorAll('#lv button').forEach(function(b){b.classList.toggle('on',+b.dataset.lv===st.lv)});crumbs();
- [null,r1,r2,r3,r4,r5,r6][st.lv]();if(prevLv!==st.lv)window.scrollTo(0,0);prevLv=st.lv}
-$('#lv').innerHTML=[1,2,3,4,5,6].map(function(n){return '<button data-lv="'+n+'"><b>'+n+'</b>'+LVN[n]+'</button>'}).join('');
+ [null,r1,r2,r3,r4,r5][st.lv]();if(prevLv!==st.lv)window.scrollTo(0,0);prevLv=st.lv}
+$('#lv').innerHTML=[1,2,3,4,5].map(function(n){return '<button data-lv="'+n+'"><b>'+n+'</b>'+LVN[n]+'</button>'}).join('');
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;
  if(b.dataset.lv)return go(+b.dataset.lv,st.k);
  if(b.dataset.k)return go(st.lv,b.dataset.k);
