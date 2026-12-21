@@ -418,7 +418,50 @@ a:focus-visible,button:focus-visible{outline:3px solid #0e7c5f;outline-offset:3p
 @media(max-width:640px){:root{--gutter-page:1rem;--gap-cards:1rem}}
 @media(prefers-reduced-motion:reduce){body{animation:none!important}}
 </style>
-</head><body data-sbn-manual><nav><a class="brand" href="../index.html#home"><span class="lk"><b>SAID SBAI</b><i></i><em>PROFESOR PLACM</em></span></a><a href="../index.html#home"><span data-i="nav_home">الرئيسية</span><small class="es" dir="auto" data-s="nav_home">Inicio</small></a><a href="../index.html#arabic"><span data-i="nav_arabic">اللغة العربية</span><small class="es" dir="auto" data-s="nav_arabic">Lengua árabe</small></a><a href="../index.html#culture"><span data-i="nav_culture">الثقافة</span><small class="es" dir="auto" data-s="nav_culture">Cultura</small></a><a href="../index.html#activities"><span data-i="nav_activities">الأنشطة التربوية</span><small class="es" dir="auto" data-s="nav_activities">Actividades</small></a><a href="../index.html#games"><span data-i="nav_games">الألعاب التعليمية</span><small class="es" dir="auto" data-s="nav_games">Juegos</small></a><a href="../index.html#about"><span data-i="nav_about">نبذة عنا</span><small class="es" dir="auto" data-s="nav_about">Quiénes somos</small></a><a href="../index.html#contact"><span data-i="nav_contact">تواصل معنا</span><small class="es" dir="auto" data-s="nav_contact">Contacto</small></a></nav><section id="p-write"><div class="hero"><h1><img class="ch" src="../brotes/content/characters/yamin-head.webp" alt=""><span>الكتابة</span><img class="ch" src="../brotes/content/characters/salma-head.webp" alt=""><small class="es" dir="auto">Escritura</small></h1></div><div id="lv" class="lv" role="tablist"></div><main id="app" class="wide"></main></section><script src="data/curriculum.js"></script><script>document.querySelectorAll("nav a").forEach(function(a){a.className=a.hash=="#arabic"?"on":""});document.querySelector("nav").classList.add("insec")</script><script>(function(){
+<style id="ui7-desktop-writing">
+/* ui7: desktop layout — use full screen width, fit writing content in ~one screen.
+   Scoped to >=1024px so mobile/tablet stacking is untouched. Markup/JS untouched.
+   Same approach as ui7-desktop-reading on arabic/reading.html. */
+@media(min-width:1024px){
+  body{font-size:16px;line-height:1.65;padding-bottom:0}
+  nav a{padding:3px 10px;font-size:.95rem}
+  .hero{padding:8px 16px 10px!important}
+  .hero h1{font-size:1.55rem;line-height:1.3}
+  .hero h1::after{margin:4px auto 0}
+  .hero .ch{width:2rem;height:2rem}
+  .hero h1 small.es{display:inline-block;margin-inline-start:.5rem;font-size:.55em}
+  .lv{max-width:1520px;padding:.55rem 1.5rem 0}
+  .lv button{padding:.42rem 1rem}
+  main.wide,#app{max-width:1520px;padding:.55rem 1.5rem .2rem}
+  .card{padding:.65rem 1rem;margin-bottom:0}
+  #app>.card{padding:.55rem .8rem!important}
+  .sub{margin:.25rem 0 .15rem}
+  .note{margin:.25rem 0 .5rem}
+  .pill{min-height:2.4rem;padding:.35rem 1.1rem}
+  /* global button{min-width/min-height:54px} inflates every control on desktop */
+  #app button,.lv button{min-width:0;min-height:0}
+  .lv button{padding:.42rem 1rem}
+  .pill{min-height:2.4rem}
+
+  /* letter chips: all 28 in one wrapped row instead of a cut-off scroll row */
+  .chips{flex-wrap:wrap;justify-content:center;overflow:visible;gap:.32rem;padding:.15rem 0 .4rem;margin-bottom:.2rem}
+  .chips button{min-width:2.35rem!important;height:2.35rem;font-size:1.12rem;border-radius:.65rem}
+  /* board tab: controls compact, canvas keeps full usable size (JS sizes it
+     from available viewport height, so a shorter header = taller board) */
+  .tb{gap:.35rem}
+  .mini{min-height:2.1rem;padding:.15rem .75rem}
+  .tb.sm .mini{min-height:1.95rem}
+  .bwrap{margin-top:.45rem}
+  /* dictation tab */
+  .c{margin:.45rem 0!important}
+  .ans{min-height:3.6rem;font-size:2.1rem;padding:.35rem}
+  .fb2{min-height:1.8rem;margin:.3rem 0}
+  .fm{max-width:48rem;margin:.4rem auto;padding:.55rem}
+  .fmb .gl{font-size:2.2rem}
+  .kb{max-width:62rem;grid-template-columns:repeat(auto-fill,minmax(3.3rem,1fr));gap:.35rem;margin-top:.45rem}
+  .kb button{min-height:2.7rem;font-size:1.35rem}
+}
+</style></head><body data-sbn-manual><nav><a class="brand" href="../index.html#home"><span class="lk"><b>SAID SBAI</b><i></i><em>PROFESOR PLACM</em></span></a><a href="../index.html#home"><span data-i="nav_home">الرئيسية</span><small class="es" dir="auto" data-s="nav_home">Inicio</small></a><a href="../index.html#arabic"><span data-i="nav_arabic">اللغة العربية</span><small class="es" dir="auto" data-s="nav_arabic">Lengua árabe</small></a><a href="../index.html#culture"><span data-i="nav_culture">الثقافة</span><small class="es" dir="auto" data-s="nav_culture">Cultura</small></a><a href="../index.html#activities"><span data-i="nav_activities">الأنشطة التربوية</span><small class="es" dir="auto" data-s="nav_activities">Actividades</small></a><a href="../index.html#games"><span data-i="nav_games">الألعاب التعليمية</span><small class="es" dir="auto" data-s="nav_games">Juegos</small></a><a href="../index.html#about"><span data-i="nav_about">نبذة عنا</span><small class="es" dir="auto" data-s="nav_about">Quiénes somos</small></a><a href="../index.html#contact"><span data-i="nav_contact">تواصل معنا</span><small class="es" dir="auto" data-s="nav_contact">Contacto</small></a></nav><section id="p-write"><div class="hero"><h1><img class="ch" src="../brotes/content/characters/yamin-head.webp" alt=""><span>الكتابة</span><img class="ch" src="../brotes/content/characters/salma-head.webp" alt=""><small class="es" dir="auto">Escritura</small></h1></div><div id="lv" class="lv" role="tablist"></div><main id="app" class="wide"></main></section><script src="data/curriculum.js"></script><script>document.querySelectorAll("nav a").forEach(function(a){a.className=a.hash=="#arabic"?"on":""});document.querySelector("nav").classList.add("insec")</script><script>(function(){
 var C=window.CURR,AU='../audio/letters/',ORDER='ابتثجحخدذرزسشصضطظعغفقكلمنهوي',NJ='ادذرزو',Z='\u200D';
 var by={},KEY={};C.forEach(function(L){by[L.c==='أ'?'ا':L.c]=L;KEY[L.k]=L});
 var AL=ORDER.split('').map(function(ch){return by[ch]}).filter(Boolean);
