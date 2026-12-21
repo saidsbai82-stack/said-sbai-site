@@ -154,6 +154,16 @@ header h1{color:#1e5568;text-shadow:none}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <link rel="stylesheet" href="../shared/sbnav.css"><script src="../shared/sbnav.js"></script>
+<style id="ui6-emerald">
+/* ui6: emerald + gold Moroccan identity (same override layer as homepage; markup/JS untouched) */
+:root{--ink:#0b4634;--ink2:#0e7c5f;--paper:#fdfcf8;--paper2:#eef6f1;--text:#22332b;--gold:#bf9426;--teal:#0e7c5f;--blue:#0a644c}
+::selection{background:var(--color-gold-200,#e7d29a);color:#07382a}
+a:focus-visible,button:focus-visible{outline:3px solid #0e7c5f;outline-offset:3px}
+.sbn-strip{background:linear-gradient(90deg,#07382a,#0b4634);border-bottom-color:#bf9426}
+.gwbar,.bar{background:linear-gradient(90deg,#07382a,#0b4634)!important}
+@media(max-width:640px){:root{--gutter-page:1rem;--gap-cards:1rem}}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="gwbar" id="topbar"><b role="heading" aria-level="1"><span aria-hidden="true">✍️</span> ورشة الخط العربي</b><button type="button" class="sbn-fs" id="fsBtn"></button><a class="gwb" href="../index.html#activities"><span aria-hidden="true">✕</span> العودة إلى الأنشطة</a></div>
