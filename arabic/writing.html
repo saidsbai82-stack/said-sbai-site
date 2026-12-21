@@ -372,6 +372,10 @@ select.mini{padding-inline:.5rem}
 .ans{min-height:4.2rem;display:flex;gap:.25rem;flex-wrap:wrap;justify-content:center;align-items:center;border:2px dashed var(--color-gold-200);border-radius:var(--radius-xl);padding:.5rem;font:var(--fw-bold) 2.4rem/1.4 var(--font-heading);color:var(--color-heading);background:#fffdf7}
 .ans .ph{font-size:1rem;color:var(--color-text-muted);font-weight:400}.ans .g{color:#1f8a5b}.ans .r{color:#c0463a}
 .fb2{min-height:2.2rem;text-align:center;margin:.5rem 0;font:var(--fw-bold) 1.05rem/1.6 var(--font-sans)}.fb2.ok{color:#1f8a5b}.fb2.no{color:#c0463a}.fb2 .tt{font-size:1.8rem;color:var(--color-heading)}
+.fm{max-width:42rem;margin:.6rem auto;padding:.7rem;border:2px solid var(--color-teal-500);border-radius:var(--radius-xl);background:#fff;text-align:center}.fm[hidden]{display:none}
+.fmt{font:var(--fw-bold) 1rem/1.5 var(--font-sans);color:var(--color-heading);margin-bottom:.5rem}.fmb{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.fmb button{min-width:5.2rem;padding:.3rem .5rem;border:1px solid var(--color-border);border-bottom:3px solid var(--color-gold-200);border-radius:.8rem;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.1rem}
+.fmb .gl{font:var(--fw-bold) 2.6rem/1.4 var(--font-heading);color:var(--color-teal-600)}.fmb small{font:var(--fw-medium) .8rem/1.2 var(--font-sans);color:var(--color-text-muted)}
 .kb{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.8rem,1fr));gap:.4rem;max-width:42rem;margin:.6rem auto 0}
 .kb button{min-height:2.9rem;border:1px solid var(--color-border);border-bottom:3px solid var(--color-gold-200);border-radius:.7rem;background:#fff;font:var(--fw-bold) 1.5rem/1 var(--font-heading);color:var(--color-teal-600);cursor:pointer}
 .kb button:active{transform:scale(.94)}.kb .ac,.kb .sp{grid-column:span 2;font-size:1rem;color:var(--color-heading)}
@@ -561,7 +565,7 @@ function bindInk(){var down=false,last=null;
  ic.onpointerup=ic.onpointercancel=function(){down=false};
  function seg(a,b){ix.globalCompositeOperation=B.erase?'destination-out':'source-over';ix.strokeStyle=B.color;ix.lineWidth=(B.erase?B.size*3:B.size)*dpr;ix.lineCap=ix.lineJoin='round';ix.beginPath();ix.moveTo(a[0],a[1]);ix.lineTo(b[0],b[1]);ix.stroke()}}
 /* ================= الإملاء ================= */
-var D={mode:'w',k:'all',cur:null,ans:'',tries:0,ok:0,n:0,done:false},SENT=null;
+var D={mode:'w',k:'all',cur:null,ans:[],pend:null,tries:0,ok:0,n:0,done:false},SENT=null;
 var KB='ابتثجحخدذرزسشصضطظعغفقكلمنهويءةىأإؤئ'.split('');
 function norm(s){return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/[.،؟!,]/g,'').replace(/\s+/g,' ').trim()}
 function pool(){
@@ -573,20 +577,31 @@ function dict(){
  app.innerHTML='<div class="card" style="padding:.9rem"><div class="tb">'+modes.map(function(m){return '<button class="mini '+(D.mode==m[0]?'on':'')+'" data-dm="'+m[0]+'">'+m[1]+'</button>'}).join('')+
  (D.mode!='s'?'<select id="dk" class="mini" aria-label="الحرف"><option value="all">كل الحروف</option>'+AL.map(function(L){return '<option value="'+L.k+'"'+(D.k==L.k?' selected':'')+'>'+L.c+' · '+L.n+'</option>'}).join('')+'</select>':'')+
  '<span class="sub" style="margin-inline-start:auto">الصحيح: <b>'+D.ok+'</b> / '+D.n+'</span></div>'+
- '<div class="c" style="margin:.8rem 0"><p class="sub">استمع ثم اكتب ما سمعته</p><button class="pill" data-d="listen" style="min-height:3.4rem;font-size:1.2rem">🔊 استمع</button><button class="pill" data-d="listen" style="background:#fff;color:var(--color-teal-600)">🔁 إعادة الاستماع</button></div>'+
- '<div id="ans" class="ans" dir="rtl" aria-live="polite"></div><div id="fb" class="fb2"></div>'+
+ '<div class="c" style="margin:.8rem 0"><p class="sub">استمع ثم اكتب ما سمعته: اضغط الحرف ثم اختر شكله المناسب (أول الكلمة، وسطها، آخرها أو منعزلاً)</p><button class="pill" data-d="listen" style="min-height:3.4rem;font-size:1.2rem">🔊 استمع</button><button class="pill" data-d="listen" style="background:#fff;color:var(--color-teal-600)">🔁 إعادة الاستماع</button></div>'+
+ '<div id="ans" class="ans" dir="rtl" aria-live="polite"></div><div id="fb" class="fb2"></div><div id="fm" class="fm" hidden></div>'+
  '<div class="kb" dir="rtl">'+KB.map(function(c){return '<button data-ch="'+c+'">'+c+'</button>'}).join('')+(D.mode=='s'?'<button data-ch=" " class="sp">مسافة</button>':'')+'<button data-d="bk" class="ac">⌫</button><button data-d="clr" class="ac">مسح</button></div>'+
  '<div class="tb" style="justify-content:center;margin-top:.7rem"><button class="pill" data-d="chk">✓ تحقّق</button><button class="pill" data-d="nxt" style="background:#fff;color:var(--color-teal-600)">التالي ›</button></div></div>';
  next()}
 function next(){var p=pool();if(!p.length){$('#fb').textContent=D.mode=='s'?'جارٍ تحميل الجمل…':'لا توجد عناصر.';return}
- D.cur=p[Math.floor(Math.random()*p.length)];D.ans='';D.tries=0;D.done=false;showAns();$('#fb').className='fb2';$('#fb').textContent='';play(D.cur.id)}
-function showAns(cmp){var a=$('#ans');if(!D.ans){a.innerHTML='<span class="ph">اكتب هنا…</span>';return}
- var ex=cmp?norm(D.cur.t):null;a.innerHTML=D.ans.split('').map(function(c,i){var cl=cmp?(ex[i]===c?'g':'r'):'';return '<span class="'+cl+'">'+(c==' '?'&nbsp;':c)+'</span>'}).join('')}
-function check(){if(D.done)return;if(!D.ans)return;var ok=norm(D.ans)===norm(D.cur.t);D.tries++;showAns(true);var f=$('#fb');
+ D.cur=p[Math.floor(Math.random()*p.length)];D.ans=[];D.pend=null;D.tries=0;D.done=false;showAns();$('#fb').className='fb2';$('#fb').textContent='';play(D.cur.id)}
+var NJ='ادذرزوأإآؤءةى',ZW='\u200D',FL=['منعزل','أول الكلمة','وسط الكلمة','آخر الكلمة'];
+function joins(c){return NJ.indexOf(c)<0}
+function shape(c,f){return f==1?c+ZW:f==2?ZW+c+ZW:f==3?ZW+c:c}
+function exForms(ex){var out=[],prev=false;for(var i=0;i<ex.length;i++){var c=ex[i];if(c==' '){out.push(null);prev=false;continue}
+ var nx=i+1<ex.length&&ex[i+1]!==' ',cj=joins(c);out.push(prev?((cj&&nx)?2:3):((cj&&nx)?1:0));prev=cj}return out}
+function chooser(){var f=$('#fm');if(!f)return;if(D.pend==null){f.hidden=true;f.innerHTML='';return}
+ var c=D.pend,fs=joins(c)?[0,1,2,3]:[0,3];f.hidden=false;
+ f.innerHTML='<div class="fmt">اختر شكل الحرف «'+c+'» المناسب لموضعه في الكلمة</div><div class="fmb">'+fs.map(function(k){return '<button data-fm="'+k+'"><span class="gl">'+shape(c,k)+'</span><small>'+FL[k]+'</small></button>'}).join('')+'<button data-fm="x" class="cx"><span class="gl" style="font-size:1.2rem">✕</span><small>إلغاء</small></button></div>'}
+function showAns(cmp){var a=$('#ans');if(!D.ans.length){a.innerHTML='<span class="ph">اضغط الحرف ثم اختر شكله…</span>';return}
+ var ex=cmp?norm(D.cur.t):null,ef=cmp?exForms(ex):null;
+ a.innerHTML=D.ans.map(function(e,i){if(e.c==' ')return '<span>&nbsp;</span>';var cl='';if(cmp)cl=(norm(e.c)===ex[i]&&e.f===ef[i])?'g':'r';return '<span class="'+cl+'">'+shape(e.c,e.f)+'</span>'}).join('')}
+function ansText(){return D.ans.map(function(e){return e.c}).join('')}
+function ansOk(){var ex=norm(D.cur.t);if(norm(ansText())!==ex)return false;var ef=exForms(ex);return D.ans.every(function(e,i){return e.c==' '||e.f===ef[i]})}
+function check(){if(D.done)return;if(!D.ans.length)return;var ok=ansOk();D.tries++;showAns(true);var f=$('#fb');
  if(ok||D.tries>=2){D.done=true;D.n++;if(ok&&D.tries==1)D.ok++;
   f.className='fb2 '+(ok?'ok':'no');f.innerHTML=(ok?'أحسنت! ⭐ ':'الصواب: ')+'<b class="tt">'+D.cur.t+'</b>';
   document.querySelector('.sub b').textContent=D.ok;document.querySelector('.sub b').parentNode.lastChild.textContent=' / '+D.n}
- else{f.className='fb2 no';f.textContent='ليست صحيحة تماماً، الحروف الحمراء خاطئة. استمع وحاول مرة أخرى.'}}
+ else{f.className='fb2 no';f.textContent='ليست صحيحة تماماً، الحروف الحمراء خاطئة (الحرف أو شكله في الكلمة). استمع وحاول مرة أخرى.'}}
 /* ================= routing + events ================= */
 function route(){var h=(location.hash||'#board').slice(1);tab=h=='dict'?'dict':'board';
  document.querySelectorAll('#lv button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==tab)});crumbs();
@@ -608,10 +623,11 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(d.t=='watch'){watch();return}
  }else{
   if(d.dm){D.mode=d.dm;if(d.dm=='s'&&!SENT)loadS(dict);else dict();return}
-  if(d.ch!=null){if(!D.done&&D.cur){D.ans+=d.ch;showAns()}return}
+  if(d.fm!=null){if(d.fm=='x'){D.pend=null;chooser();return}if(D.pend!=null&&!D.done){D.ans.push({c:D.pend,f:+d.fm});D.pend=null;chooser();showAns()}return}
+  if(d.ch!=null){if(!D.done&&D.cur){if(d.ch==' '){D.ans.push({c:' '});showAns()}else{D.pend=d.ch;chooser()}}return}
   if(d.d=='listen'){if(D.cur)play(D.cur.id,b);return}
-  if(d.d=='bk'){D.ans=D.ans.slice(0,-1);showAns();return}
-  if(d.d=='clr'){D.ans='';showAns();return}
+  if(d.d=='bk'){D.ans.pop();D.pend=null;chooser();showAns();return}
+  if(d.d=='clr'){D.ans=[];D.pend=null;chooser();showAns();return}
   if(d.d=='chk'){check();return}
   if(d.d=='nxt'){next();return}
  }});
