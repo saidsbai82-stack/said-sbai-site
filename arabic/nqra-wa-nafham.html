@@ -291,7 +291,17 @@ body::before{background:#fff}
 .lvbar button.on{background:#1fa5a6;border-color:#1fa5a6;color:#fff}
 .lvtag{position:absolute;top:8px;inset-inline-start:8px;padding:.1rem .7rem;border-radius:999px;background:#fff;color:#1d354d;font:700 .78rem/1.5 var(--ui);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .lcard{position:relative}
-</style></head>
+</style><style id="ui6-emerald">
+/* ui6: emerald + gold Moroccan identity (same override layer as homepage; markup/JS untouched) */
+:root{--bg:#fbf9f2;--sky:#eef6f1;--surface:#ffffff;--hair:#e3e7dd;--hair-strong:#cfd8cc;--ink:#0b4634;--text:#37423d;--muted:#4d5a53;--faint:#7c8a80;--blue:#0e7c5f;--blue-top:#12936f;--blue-lip:#0a644c;--primary:#0e7c5f;--primary-ink:#0a644c;--tink:#0b4634;--tagp-bg:#eef6f1;--tagp-ink:#0a644c;--star-on:#bf9426;--star-line:#856208;--shadow-card:0 2px 8px rgba(7,56,42,.08)}
+::selection{background:var(--color-gold-200,#e7d29a);color:#07382a}
+a:focus-visible,button:focus-visible{outline:3px solid #0e7c5f;outline-offset:3px}
+.sbn-strip{background:linear-gradient(90deg,#07382a,#0b4634);border-bottom-color:#bf9426}
+.gwbar,.bar{background:linear-gradient(90deg,#07382a,#0b4634)!important}
+@media(max-width:640px){:root{--gutter-page:1rem;--gap-cards:1rem}}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}}
+</style>
+</head>
 <body data-sbn-manual>
 
 

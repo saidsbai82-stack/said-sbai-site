@@ -3,40 +3,41 @@
    Values marked [S] were sampled from pixels, [M] measured from the image
    (assuming 1 screenshot px = 1 CSS px), [E] estimated (not directly visible).
    Edit only this file to re-skin the system.
+   ui6 emerald + gold Moroccan identity applied 2026-12-21 (matches ui6-emerald overrides in pages).
    ========================================================================== */
 :root {
   /* ---- Color: brand ---- */
-  --color-teal-500: #1fa5a6;          /* [S] primary button fill, accent headline word */
-  --color-teal-600: #1a8f90;          /* [E] hover/pressed — not visible in source */
-  --color-teal-link: #2c9e9e;         /* [S] inline link (anti-aliased sample) */
-  --color-teal-tint: #f7fbfc;         /* [S] hero background cool tint */
-  --color-navy-900: #16395f;          /* [S] footer background */
-  --color-navy-800: #1d354d;          /* [S] headings, secondary-button text */
-  --color-gold-500: #cda545;          /* [S] icon accent (step number "2", book icon) */
-  --color-gold-700: #b48732;          /* [S] badge text */
-  --color-gold-100: #f6efdd;          /* [S] badge fill */
-  --color-gold-200: #ecdcb5;          /* [E] badge border (edge pixel was #f8edd7) */
+  --color-teal-500: #0e7c5f;          /* [S] primary button fill, accent headline word */
+  --color-teal-600: #0a644c;          /* [E] hover/pressed — not visible in source */
+  --color-teal-link: #0a6b50;         /* [S] inline link (anti-aliased sample) */
+  --color-teal-tint: #eef6f1;         /* [S] hero background cool tint */
+  --color-navy-900: #07382a;          /* [S] footer background */
+  --color-navy-800: #0b4634;          /* [S] headings, secondary-button text */
+  --color-gold-500: #bf9426;          /* [S] icon accent (step number "2", book icon) */
+  --color-gold-700: #856208;          /* [S] badge text */
+  --color-gold-100: #f7eed3;          /* [S] badge fill */
+  --color-gold-200: #e7d29a;          /* [E] badge border (edge pixel was #f8edd7) */
 
   /* ---- Color: neutrals / surfaces ---- */
   --color-white: #ffffff;             /* [S] header, number tiles, secondary button */
-  --color-warm-50: #faf9f5;           /* [S] hero top, card fill */
-  --color-border: #eeefea;            /* [S] section divider */
-  --color-border-header: #f0ece9;     /* [S] header bottom line */
-  --color-text: #505a5c;              /* [S] body paragraph */
-  --color-text-muted: #525961;        /* [S] card description */
-  --color-text-nav: #525a5d;          /* [S] header "login" link */
+  --color-warm-50: #fbf9f2;           /* [S] hero top, card fill */
+  --color-border: #e3e7dd;            /* [S] section divider */
+  --color-border-header: #e8e2d2;     /* [S] header bottom line */
+  --color-text: #37423d;              /* [S] body paragraph */
+  --color-text-muted: #4d5a53;        /* [S] card description */
+  --color-text-nav: #3d4a43;          /* [S] header "login" link */
   --color-on-primary: #ffffff;        /* [E] white label on teal */
-  --color-footer-text: #acc1de;       /* [S] footer secondary text */
+  --color-footer-text: #cfe3d8;       /* [S] footer secondary text */
   --color-footer-heading: #ffffff;    /* [E] footer headings (read as white) */
 
   /* ---- Semantic aliases ---- */
   --color-bg-page: var(--color-white);
   --color-bg-hero: linear-gradient(180deg, var(--color-warm-50) 0%, var(--color-teal-tint) 55%, var(--color-warm-50) 100%); /* [E] stops */
-  --color-bg-card: var(--color-warm-50);
+  --color-bg-card: var(--color-white);
   --color-bg-footer: var(--color-navy-900);
   --color-heading: var(--color-navy-800);
   --color-accent: var(--color-teal-500);
-  --color-focus-ring: rgba(31, 165, 166, .35); /* [E] focus not visible in source */
+  --color-focus-ring: rgba(14, 124, 95, .5); /* [E] focus not visible in source */
 
   /* ---- Typography ---- */
   /* Typeface not identifiable with certainty. Geometric/humanist Arabic sans;
@@ -84,10 +85,10 @@
   --border-card: 1px solid #f0eee8;   /* [E] card edge, very faint */
 
   /* ---- Shadows (all soft, low-contrast; exact values [E]) ---- */
-  --shadow-button-primary: 0 8px 20px rgba(31, 165, 166, .25);
-  --shadow-button-secondary: 0 2px 8px rgba(22, 57, 95, .08);
-  --shadow-tile: 0 2px 8px rgba(22, 57, 95, .08);
-  --shadow-media: 0 12px 40px rgba(22, 57, 95, .12);
+  --shadow-button-primary: 0 8px 20px rgba(14, 124, 95, .28);
+  --shadow-button-secondary: 0 2px 8px rgba(7, 56, 42, .08);
+  --shadow-tile: 0 2px 8px rgba(7, 56, 42, .08);
+  --shadow-media: 0 12px 40px rgba(7, 56, 42, .16);
   --media-frame: 4px solid var(--color-white); /* [M] white inner frame on hero image */
 
   /* ---- Icons ---- */
