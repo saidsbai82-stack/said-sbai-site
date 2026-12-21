@@ -372,14 +372,14 @@ main{padding-top:14px}
 .sl{display:grid;gap:.7rem}.sc{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;border:var(--border-card);border-radius:var(--radius-xl);background:#fff}
 .sc .em{font-size:2.4rem}.sc .tx{flex:1;font:var(--fw-bold) 1.7rem/1.8 var(--font-heading);color:var(--color-heading)}
 .chips button.pl{background:var(--color-gold-500)}
-.big{line-height:1.7}</style></head><body data-sbn-manual><nav><a class="brand" href="../index.html#home"><span class="lk"><b>SAID SBAI</b><i></i><em>PROFESOR PLACM</em></span></a><a href="../index.html#home"><span data-i="nav_home">الرئيسية</span><small class="es" dir="auto" data-s="nav_home">Inicio</small></a><a href="../index.html#arabic"><span data-i="nav_arabic">اللغة العربية</span><small class="es" dir="auto" data-s="nav_arabic">Lengua árabe</small></a><a href="../index.html#culture"><span data-i="nav_culture">الثقافة</span><small class="es" dir="auto" data-s="nav_culture">Cultura</small></a><a href="../index.html#activities"><span data-i="nav_activities">الأنشطة التربوية</span><small class="es" dir="auto" data-s="nav_activities">Actividades</small></a><a href="../index.html#games"><span data-i="nav_games">الألعاب التعليمية</span><small class="es" dir="auto" data-s="nav_games">Juegos</small></a><a href="../index.html#about"><span data-i="nav_about">نبذة عنا</span><small class="es" dir="auto" data-s="nav_about">Quiénes somos</small></a><a href="../index.html#contact"><span data-i="nav_contact">تواصل معنا</span><small class="es" dir="auto" data-s="nav_contact">Contacto</small></a></nav><section id="p-read"><div class="hero"><h1><img class="ch" src="../brotes/content/characters/yamin-head.webp" alt=""><span>القراءة</span><img class="ch" src="../brotes/content/characters/salma-head.webp" alt=""><small class="es" dir="auto">Lectura</small></h1></div><div id="lv" class="lv" role="tablist"></div><main id="app" class="wide"></main></section><script src="data/curriculum.js"></script><script>document.querySelectorAll("nav a").forEach(function(a){a.className=a.hash=="#arabic"?"on":""});document.querySelector("nav").classList.add("insec")</script><script>(function(){
+.big{line-height:1.7}</style></head><body data-sbn-manual><nav><a class="brand" href="../index.html#home"><span class="lk"><b>SAID SBAI</b><i></i><em>PROFESOR PLACM</em></span></a><a href="../index.html#home"><span data-i="nav_home">الرئيسية</span><small class="es" dir="auto" data-s="nav_home">Inicio</small></a><a href="../index.html#arabic"><span data-i="nav_arabic">اللغة العربية</span><small class="es" dir="auto" data-s="nav_arabic">Lengua árabe</small></a><a href="../index.html#culture"><span data-i="nav_culture">الثقافة</span><small class="es" dir="auto" data-s="nav_culture">Cultura</small></a><a href="../index.html#activities"><span data-i="nav_activities">الأنشطة التربوية</span><small class="es" dir="auto" data-s="nav_activities">Actividades</small></a><a href="../index.html#games"><span data-i="nav_games">الألعاب التعليمية</span><small class="es" dir="auto" data-s="nav_games">Juegos</small></a><a href="../index.html#about"><span data-i="nav_about">نبذة عنا</span><small class="es" dir="auto" data-s="nav_about">Quiénes somos</small></a><a href="../index.html#contact"><span data-i="nav_contact">تواصل معنا</span><small class="es" dir="auto" data-s="nav_contact">Contacto</small></a></nav><section id="p-read"><div class="hero"><h1><img class="ch" src="../brotes/content/characters/yamin-head.webp" alt=""><span>القراءة</span><img class="ch" src="../brotes/content/characters/salma-head.webp" alt=""><small class="es" dir="auto">Lectura</small></h1></div><div id="lv" class="lv" role="tablist"></div><main id="app" class="wide"></main></section><script src="data/curriculum.js"></script><script src="data/tanween.js"></script><script>document.querySelectorAll("nav a").forEach(function(a){a.className=a.hash=="#arabic"?"on":""});document.querySelector("nav").classList.add("insec")</script><script>(function(){
 var C=window.CURR,AU='../audio/letters/',ORDER='ابتثجحخدذرزسشصضطظعغفقكلمنهوي',NJ='ادذرزو',Z='\u200D';
 var by={},KEY={};C.forEach(function(L){by[L.c==='أ'?'ا':L.c]=L;KEY[L.k]=L});
 var TXT={};C.forEach(function(L){['h','m','t','y'].forEach(function(k){L.s[k].forEach(function(it){if(!TXT[it.t])TXT[it.t]=it.au||it.i})})});C.forEach(function(L){L.s.w.forEach(function(it){(it.p||[]).forEach(function(p,n){if(it.sy&&it.sy[n]&&!TXT[p])TXT[p]=it.sy[n]})})});
 var AL=ORDER.split('').map(function(ch){return by[ch]}).filter(Boolean);
 var $=function(s){return document.querySelector(s)},app=$('#app');
-var LVN=['','الحروف','الحركات والمدود','المقاطع والكلمات','الجمل'];
-var LVT=['','التعرّف على الحروف','الحركات والمدود والتنوين والشدّة','المقاطع والكلمات','قراءة الجمل'];
+var LVN=['','الحروف','الحركات والمدود','المقاطع والكلمات','الجمل','الحروف مع التنوين','كلمات فيها تنوين'];
+var LVT=['','التعرّف على الحروف','الحركات والمدود والتنوين والشدّة','المقاطع والكلمات','قراءة الجمل','قراءة الحروف مع التنوين','كلمات فيها تنوين'];
 /* audio */
 var A=new Audio(),tok=0,hlEl=null;
 function src(id){return id.indexOf('/')>=0?id:AU+id+'.mp3'}
@@ -389,7 +389,7 @@ function play(id,el,cb){stop();var t=tok;hl(el);A.src=src(id);A.onended=A.onerro
 function seq(list){stop();var t=tok,i=0;(function nx(){if(t!=tok)return;if(i>=list.length){hl(null);return}var s=list[i++];hl(s.el);if(!s.id){setTimeout(nx,550);return}A.src=src(s.id);A.onended=A.onerror=function(){if(t==tok)setTimeout(nx,s.gap||250)};var p=A.play();if(p&&p.catch)p.catch(function(){if(t==tok)setTimeout(nx,300)})})()}
 /* state + routing (hash keeps browser back/forward working) */
 var st={lv:1,k:AL[0].k},prevLv=0,inner=false;
-function parse(){var m=/^#(\d)(?:-(\w+))?$/.exec(location.hash||'');st.lv=m&&+m[1]>=1&&+m[1]<=4?+m[1]:1;if(m&&m[2]&&KEY[m[2]])st.k=m[2]}
+function parse(){var m=/^#(\d)(?:-(\w+))?$/.exec(location.hash||'');st.lv=m&&+m[1]>=1&&+m[1]<=6?+m[1]:1;if(m&&m[2]&&KEY[m[2]])st.k=m[2]}
 function go(lv,k){var h='#'+lv+(k?'-'+k:'');if(location.hash===h)render();else location.hash=h}
 function chips(){return '<div class="chips">'+AL.map(function(L){return '<button data-k="'+L.k+'" class="'+(L.k==st.k?'on':'')+'" aria-label="'+L.n+'">'+L.c+'</button>'}).join('')+'</div>'}
 function step(d){var i=AL.indexOf(KEY[st.k])+d;i=(i+AL.length)%AL.length;go(st.lv,AL[i].k)}
@@ -421,16 +421,36 @@ function r4(){app.innerHTML='<div class="card"><h2 style="margin-top:0">اقرأ
  if(SENT)return draw();
  Promise.all([fetch('../brotes/content/sentences.json').then(function(r){return r.json()}),fetch('../brotes/content/sounds/manifest.json').then(function(r){return r.json()})]).then(function(r){
   SENT=r[0].map(function(s){var f=r[1][s.text];return {text:s.text,emoji:s.emoji,f:f?'../brotes/content/sounds/'+f:null}});if(st.lv==4)draw()}).catch(function(){$('#sl').textContent='تعذّر تحميل الجمل.'})}
+/* ---- level 5: letters with tanween (content from alifba-2) ---- */
+var TK={};(window.TAN||[]).forEach(function(T){TK[T.k]=T});
+function T5(a){return '../'+a}
+var TNM={fath:'تنوين الفتح',damm:'تنوين الضم',kasr:'تنوين الكسر'};
+function r5(){var T=TK[st.k]||window.TAN[0],ks=['fath','damm','kasr'];
+ SEQ=[ks.map(function(k){return {i:T5(T.f[k].a)}})];
+ var big=ks.map(function(k){return '<button data-p="'+T5(T.f[k].a)+'" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:8rem"><span style="font:var(--fw-bold) 3.4rem/1.3 var(--font-heading)">'+T.f[k].t+'</span><small style="font:var(--fw-medium) .9rem/1.2 var(--font-sans);color:var(--color-text-muted)">'+TNM[k]+'</small></button>'}).join('');
+ var all='<h3 class="sec">كل الحروف مع التنوين</h3><div class="sc"><table><tr><th>الحرف</th><th>'+TNM.fath+'</th><th>'+TNM.damm+'</th><th>'+TNM.kasr+'</th></tr>'+window.TAN.map(function(X){return '<tr><td><b>'+X.c+'</b></td>'+ks.map(function(k){return '<td><button data-p="'+T5(X.f[k].a)+'" style="min-width:4rem;min-height:3rem;font-size:1.6rem">'+X.f[k].t+'</button></td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+ app.innerHTML=chips()+'<div class="card c"><div class="big">'+T.c+'</div><h2 style="margin:.2rem 0">'+T.n+'</h2><p class="sub">اضغط على أي مربع لتسمع التنوين</p>'+
+ '<div class="tl" style="max-width:36rem;margin:auto;grid-template-columns:repeat(3,1fr)">'+big+'</div>'+
+ '<div class="row" style="justify-content:center;margin-top:.8rem"><button class="pill" data-tseq="1">🔊 استمع للكل</button></div>'+nav()+'</div><div class="card">'+all+'</div>'}
+/* ---- level 6: words with tanween ---- */
+function r6(){
+ app.innerHTML='<div class="card"><div class="row"><h2 style="margin:0">كلمات فيها تنوين</h2><span class="sub" style="margin:0">اضغط على الكلمة لتسمعها · «تهجَّ» لسماع المقاطع</span></div><div class="wl" style="margin-top:.8rem">'+window.TAN.map(function(X,n){var w=X.w;
+  return '<div class="wc" id="tw-'+X.k+'" data-tw="'+n+'">'+(w.im?'<img src="../'+w.im+'" alt="" loading="lazy">':'<div style="font-size:4rem;line-height:1.6">'+w.em+'</div>')+
+  '<button class="wb" data-p="'+T5(w.a)+'">'+w.t+'</button><div class="sub" style="margin:0;text-align:center">'+w.m+'</div><div class="pt">'+w.s.map(function(y){return '<span>'+y.t+'</span>'}).join('')+'</div><button class="pill" data-tsp="'+n+'">🔤 تهجَّ</button></div>'}).join('')+'</div>'+'</div>';
+ var cur=document.getElementById('tw-'+st.k);if(cur&&location.hash.indexOf('-')>0)setTimeout(function(){cur.scrollIntoView({block:'center'})},60)}
 /* render */
 var host=$('#p-read'),strip=SBNav.mountStrip({host:host,target:host,onBack:function(){if(inner)history.back();else SBNav.back('../index.html#arabic')}});
 function crumbs(){var it=SBNav.trail('arabic');it.push({t:'القراءة',fn:function(){go(1)}});it.push({t:LVT[st.lv]});strip.setCrumbs(it)}
 function render(){stop();parse();document.querySelectorAll('#lv button').forEach(function(b){b.classList.toggle('on',+b.dataset.lv===st.lv)});crumbs();
- [null,r1,r2,r3,r4][st.lv]();if(prevLv!==st.lv)window.scrollTo(0,0);prevLv=st.lv}
-$('#lv').innerHTML=[1,2,3,4].map(function(n){return '<button data-lv="'+n+'"><b>'+n+'</b>'+LVN[n]+'</button>'}).join('');
+ [null,r1,r2,r3,r4,r5,r6][st.lv]();if(prevLv!==st.lv)window.scrollTo(0,0);prevLv=st.lv}
+$('#lv').innerHTML=[1,2,3,4,5,6].map(function(n){return '<button data-lv="'+n+'"><b>'+n+'</b>'+LVN[n]+'</button>'}).join('');
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;
  if(b.dataset.lv)return go(+b.dataset.lv,st.k);
  if(b.dataset.k)return go(st.lv,b.dataset.k);
  if(b.dataset.step)return step(+b.dataset.step);
+ if(b.dataset.tseq){return seq(SEQ[0].map(function(it,i){return {id:it.i,el:b.closest('.card').querySelectorAll('.tl button')[i]}}))}
+ if(b.dataset.tsp){var X=window.TAN[+b.dataset.tsp],card=b.closest('.wc'),sp=card.querySelectorAll('.pt span');
+  var l=X.w.s.map(function(y,n){return {id:T5(y.a),el:sp[n]}});l.push({id:T5(X.w.a),el:card.querySelector('.wb'),gap:0});return seq(l)}
  if(b.dataset.p&&app.contains(b))return play(b.dataset.p,b);
  if(b.dataset.seq){var a=SEQ[+b.dataset.seq];return seq(a.map(function(it,i){return {id:it.i,el:b.parentNode.nextElementSibling.children[i]}}))}
  if(b.dataset.sp){var L=KEY[st.k],it=L.s.w[+b.dataset.sp],card=b.closest('.wc'),sp=card.querySelectorAll('.pt span');
