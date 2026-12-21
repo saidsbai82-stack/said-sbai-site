@@ -83,7 +83,7 @@ function indexInit(){
 function pageInit(){
  if(document.getElementById('p-home'))return indexInit();
  if(document.body.hasAttribute('data-sbn-manual'))return;
- var m=location.pathname.match(/\/(games|presentations)\/([^\/]+)$/),sec=m&&PG[m[2]];if(!sec)return;
+ var m=location.pathname.match(/\/(games|presentations)\/([^\/]+?)(?:\.html)?\/?$/),sec=m&&PG[m[2]+'.html'];if(!sec)return;
  var tr=SB.trail(sec),bt=document.querySelector('.gwbar b,.bar b');
  if(bt){bt.parentNode.insertBefore(crumbEl(tr,false,true),bt);return}   /* activity already has its own bar (+ fullscreen) */
  var title=(document.title||'').replace(/\s*[|–-].*$/,'');
