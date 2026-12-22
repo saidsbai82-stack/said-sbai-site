@@ -597,4 +597,89 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 addEventListener('hashchange',function(){inner=true;render()});
 render();
 })();
-</script></body></html>
+</script><style id="ui8-text-large">
+/* ui8: "view text large" — expand button on the texts-level text card +
+   modal overlay with dimmed background. Contained; delete block + script to revert. */
+.txt-large-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1.2rem;margin:.25rem;border:2px solid var(--color-gold-500,#bf9426);border-radius:var(--radius-md,14px);background:var(--color-gold-100,#f7eed3);color:#07382a;font:var(--fw-bold,700) 1rem/1.2 var(--font-sans);cursor:pointer;box-shadow:var(--shadow-button-secondary);transition:background .2s,transform .15s}
+.txt-large-btn:hover{background:var(--color-gold-200,#e7d29a)}
+.txt-large-btn:active{transform:scale(.97)}
+.txt-large-btn svg{width:1.15rem;height:1.15rem;flex:none}
+.txt-modal-backdrop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(4,32,24,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.txt-modal-backdrop.open{display:flex}
+.txt-modal{position:relative;width:100%;max-width:900px;max-height:90dvh;overflow-y:auto;background:#fffdf6;border:1px solid var(--color-gold-200,#e7d29a);border-top:6px solid var(--color-gold-500,#bf9426);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.45);padding:clamp(1.4rem,4vw,2.6rem);animation:txtModalIn .22s ease}
+@keyframes txtModalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.txt-modal{animation:none}}
+.txt-modal-close{position:absolute;top:.8rem;inset-inline-end:.8rem;width:2.75rem;height:2.75rem;min-width:2.75rem;min-height:2.75rem;display:flex;align-items:center;justify-content:center;border:2px solid var(--color-gold-500,#bf9426);border-radius:50%;background:#07382a;color:#fff;font-size:1.25rem;line-height:1;cursor:pointer}
+.txt-modal-close:hover{background:#0b4634}
+.txt-modal h2{margin:.2rem 2.6rem .1rem;text-align:center;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.5;color:#07382a}
+.txt-modal-sub{margin:0 0 .8rem;text-align:center;color:var(--color-text-muted,#4d5a53);font-size:1.05rem}
+.txt-modal-body{font:var(--fw-medium,500) clamp(1.65rem,4.6vw,2.35rem)/2.05 var(--font-heading);color:var(--color-heading,#17352a);text-align:start;margin:.4rem 0 .6rem}
+.txt-modal-vocab{margin-top:1.2rem;border-top:2px dashed var(--color-gold-200,#e7d29a);padding-top:.8rem}
+.txt-modal-vocab h3{margin:0 0 .6rem;font-size:1.25rem;color:#0a644c}
+.txt-modal-vocab .vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.6rem}
+.txt-modal-vocab .vc{font-size:1.3rem}
+@media(max-width:640px){.txt-modal-backdrop{padding:.6rem}.txt-modal{max-height:94dvh}}
+</style>
+<script id="ui8-text-large-js">
+/* ui8: large-text modal for the texts level. Reads the CURRENT text from the
+   DOM at open time, so it always matches the selected text. */
+(function(){
+var app=document.getElementById('app');if(!app)return;
+var backdrop=document.createElement('div');
+backdrop.className='txt-modal-backdrop';
+backdrop.innerHTML='<div class="txt-modal" role="dialog" aria-modal="true" aria-labelledby="txtModalTitle">'+
+ '<button type="button" class="txt-modal-close" aria-label="غلق" title="غلق">✕</button>'+
+ '<h2 id="txtModalTitle"></h2><p class="txt-modal-sub"></p>'+
+ '<p class="txt-modal-body"></p>'+
+ '<div class="txt-modal-vocab" hidden><h3>المفردات</h3><div class="txt-modal-vocab-list"></div></div></div>';
+document.body.appendChild(backdrop);
+var closeBtn=backdrop.querySelector('.txt-modal-close'),
+    titleEl=backdrop.querySelector('#txtModalTitle'),
+    subEl=backdrop.querySelector('.txt-modal-sub'),
+    bodyEl=backdrop.querySelector('.txt-modal-body'),
+    vocabWrap=backdrop.querySelector('.txt-modal-vocab'),
+    vocabList=backdrop.querySelector('.txt-modal-vocab-list'),
+    lastFocus=null;
+function openModal(opener){
+ var ttx=app.querySelector('.ttx');if(!ttx)return;
+ var card=ttx.closest('.card'),h2=card?card.querySelector('h2'):null,sub=card?card.querySelector('.sub'):null;
+ titleEl.textContent=h2?h2.textContent:'';
+ subEl.textContent=sub?sub.textContent:'';
+ bodyEl.innerHTML=ttx.innerHTML;
+ var vl=app.querySelector('.vl');
+ if(vl){vocabList.innerHTML='';vocabList.appendChild(vl.cloneNode(true));vocabWrap.hidden=false}
+ else{vocabList.innerHTML='';vocabWrap.hidden=true}
+ lastFocus=opener||document.activeElement;
+ backdrop.classList.add('open');
+ document.body.style.overflow='hidden';
+ closeBtn.focus();
+}
+function closeModal(){
+ backdrop.classList.remove('open');
+ document.body.style.overflow='';
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+closeBtn.addEventListener('click',closeModal);
+backdrop.addEventListener('click',function(e){if(e.target===backdrop)closeModal()});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&backdrop.classList.contains('open'))closeModal()});
+function ensureButton(){
+ var ttx=app.querySelector('.ttx');if(!ttx)return;
+ var card=ttx.closest('.card');
+ if(!card||card.querySelector('.txt-large-btn'))return;
+ var btn=document.createElement('button');
+ btn.type='button';btn.className='txt-large-btn';
+ btn.setAttribute('aria-haspopup','dialog');
+ btn.setAttribute('aria-label','عرض النص كبيرًا');
+ btn.title='عرض النص كبيرًا';
+ btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg><span>عرض النص كبيرًا</span>';
+ btn.addEventListener('click',function(){openModal(btn)});
+ var listen=card.querySelector('button[data-p]');
+ if(listen&&listen.parentNode===card)listen.after(btn);
+ else ttx.before(btn);
+}
+new MutationObserver(ensureButton).observe(app,{childList:true,subtree:true});
+ensureButton();
+})();
+</script>
+</body></html>
