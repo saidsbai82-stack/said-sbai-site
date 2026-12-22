@@ -682,4 +682,86 @@ new MutationObserver(ensureButton).observe(app,{childList:true,subtree:true});
 ensureButton();
 })();
 </script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style id="ui9-font-controls">
+/* ui9: font size (A-/A+) + font family controls for the texts level.
+   Applies to the text card and the ui8 large-text modal. Delete to revert. */
+:root{--txt-scale:1;--txt-font:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+#app .ttx{font-family:var(--txt-font);font-size:calc(1.9rem * var(--txt-scale))}
+@media(min-width:1024px){#app .ttx{font-size:calc(1.45rem * var(--txt-scale))}}
+#app .vl .vc{font-family:var(--txt-font)}
+.txt-modal-body{font-family:var(--txt-font);font-size:calc(clamp(1.65rem,4.6vw,2.35rem) * var(--txt-scale))}
+.txt-modal h2{font-family:var(--txt-font)}
+.txt-modal-vocab .vc{font-family:var(--txt-font)}
+.txt-font-tools{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin:.25rem;vertical-align:middle}
+.txt-font-tools button{min-width:2.75rem;min-height:2.75rem;padding:.4rem .7rem;border:2px solid var(--color-gold-500,#bf9426);border-radius:var(--radius-md,14px);background:#fff;color:#07382a;font:var(--fw-bold,700) 1.05rem/1.2 var(--font-sans);cursor:pointer}
+.txt-font-tools button:hover{background:var(--color-gold-100,#f7eed3)}
+.txt-font-tools button:active{transform:scale(.97)}
+.txt-font-tools button:disabled{opacity:.4;cursor:default;transform:none}
+.txt-font-pct{min-width:3.2rem;text-align:center;font:var(--fw-bold,700) .95rem/1.2 var(--font-sans);color:#0a644c}
+.txt-font-tools select{min-height:2.75rem;padding:.4rem .6rem;border:2px solid var(--color-gold-500,#bf9426);border-radius:var(--radius-md,14px);background:#fff;color:#07382a;font-size:1rem;cursor:pointer;max-width:11rem}
+.txt-font-tools button:focus-visible,.txt-font-tools select:focus-visible{outline:3px solid var(--color-focus,#0e7c5f);outline-offset:2px}
+.txt-modal .txt-font-tools{display:flex;justify-content:center;margin:0 2.6rem .6rem}
+</style>
+<script id="ui9-font-controls-js">
+/* ui9: A-/A+ size steps (80%-160%) + Arabic font choice, persisted. */
+(function(){
+var app=document.getElementById('app');if(!app)return;
+var FONTS=[
+ {id:'default',label:'الافتراضي',family:'"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif'},
+ {id:'amiri',label:'أميري — نسخ كلاسيكي',family:'"Amiri","Noto Naskh Arabic",serif'},
+ {id:'tajawal',label:'تجوّل — حديث واضح',family:'"Tajawal","IBM Plex Sans Arabic",sans-serif'},
+ {id:'kufi',label:'ريم كوفي — كوفي',family:'"Reem Kufi","IBM Plex Sans Arabic",sans-serif'}
+];
+var scale=1,fontId='default';
+try{
+ var s=parseFloat(localStorage.getItem('sbai-reading-font-scale'));
+ if(s>=0.8&&s<=1.6)scale=Math.round(s*10)/10;
+ var f=localStorage.getItem('sbai-reading-font-family');
+ if(FONTS.some(function(x){return x.id===f}))fontId=f;
+}catch(e){}
+function save(){try{localStorage.setItem('sbai-reading-font-scale',String(scale));localStorage.setItem('sbai-reading-font-family',fontId)}catch(e){}}
+function apply(){
+ var font=FONTS.filter(function(x){return x.id===fontId})[0]||FONTS[0];
+ document.documentElement.style.setProperty('--txt-scale',String(scale));
+ document.documentElement.style.setProperty('--txt-font',font.family);
+ document.querySelectorAll('.txt-font-pct').forEach(function(el){el.textContent=Math.round(scale*100)+'٪'});
+ document.querySelectorAll('.txt-font-select').forEach(function(el){el.value=fontId});
+ document.querySelectorAll('.txt-font-minus').forEach(function(el){el.disabled=scale<=0.8});
+ document.querySelectorAll('.txt-font-plus').forEach(function(el){el.disabled=scale>=1.6});
+}
+function makeTools(){
+ var wrap=document.createElement('span');wrap.className='txt-font-tools';
+ wrap.setAttribute('role','group');wrap.setAttribute('aria-label','حجم الخط ونوعه');
+ var minus=document.createElement('button');minus.type='button';minus.className='txt-font-minus';
+ minus.textContent='A−';minus.title='تصغير الخط';minus.setAttribute('aria-label','تصغير الخط');
+ minus.addEventListener('click',function(){scale=Math.max(0.8,Math.round((scale-0.1)*10)/10);apply();save()});
+ var pct=document.createElement('span');pct.className='txt-font-pct';pct.setAttribute('aria-live','polite');
+ var plus=document.createElement('button');plus.type='button';plus.className='txt-font-plus';
+ plus.textContent='A+';plus.title='تكبير الخط';plus.setAttribute('aria-label','تكبير الخط');
+ plus.addEventListener('click',function(){scale=Math.min(1.6,Math.round((scale+0.1)*10)/10);apply();save()});
+ var sel=document.createElement('select');sel.className='txt-font-select';
+ sel.title='اختيار الخط';sel.setAttribute('aria-label','اختيار الخط');
+ FONTS.forEach(function(f){
+  var o=document.createElement('option');o.value=f.id;o.textContent=f.label;o.style.fontFamily=f.family;sel.appendChild(o);
+ });
+ sel.addEventListener('change',function(){fontId=sel.value;apply();save()});
+ wrap.appendChild(minus);wrap.appendChild(pct);wrap.appendChild(plus);wrap.appendChild(sel);
+ return wrap;
+}
+function ensureTools(){
+ var btn=app.querySelector('.txt-large-btn');
+ if(btn&&btn.parentNode&&!app.querySelector('.txt-font-tools')){
+  btn.after(makeTools());apply();
+ }
+}
+var modal=document.querySelector('.txt-modal');
+if(modal&&!modal.querySelector('.txt-font-tools')){
+ var tools=makeTools(),h2=modal.querySelector('h2');
+ if(h2)h2.before(tools);else modal.appendChild(tools);
+}
+new MutationObserver(ensureTools).observe(app,{childList:true,subtree:true});
+ensureTools();apply();
+})();
+</script>
 </body></html>
