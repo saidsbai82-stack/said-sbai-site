@@ -542,4 +542,18 @@ build();
 /* first visit: let the splash screen finish before the 3 s clock starts */
 var sp=document.getElementById('splash');if(sp&&getComputedStyle(sp).display!=='none'){arm(Math.max(0,2450-performance.now()))}
 })();</script>
+
+<style id="ui7-desktop-home-games">
+/* ui7: desktop layout — games section uses full width, six cards per row, fits ~one screen.
+   Scoped to >=1024px and to #p-games only; other sections and mobile untouched. Markup/JS untouched. */
+@media(min-width:1024px){
+  #p-games .hero{padding-top:6px;padding-bottom:6px}
+  #p-games main{max-width:min(1420px,97vw);padding-top:10px;padding-bottom:16px}
+  #p-games .gcs{grid-template-columns:repeat(6,1fr);gap:12px}
+  #p-games .gc img{height:116px;object-fit:cover}
+  #p-games .gc h3{font-size:1.05rem}
+  #p-games .gc p{font-size:.86rem}
+  #p-games .gc .play{min-height:40px}
+}
+</style>
 </body></html>

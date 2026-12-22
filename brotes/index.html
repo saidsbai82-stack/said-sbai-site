@@ -476,4 +476,23 @@ addEventListener('popstate',function(e){var s=e.state;if(!s||typeof s.n!=='numbe
  n=s.n;crumbs();setTimeout(function(){window.scrollTo(0,pos[n]||0)},30)});
 crumbs();
 })();
-</script></body></html>
+</script>
+<style id="ui7-desktop-brotes">
+/* ui7: desktop layout — stories list uses full width in two columns, fits ~one screen.
+   Scoped to >=1024px and to the story-list view only (:has multiple cards), so the
+   story reader, other tabs and mobile/tablet stacking are untouched. Markup/JS untouched. */
+@media(min-width:1024px){
+  .hero{padding-top:4px;padding-bottom:4px}
+  .tabs{padding-top:.45rem}
+  .tabs button{padding-top:.45rem;padding-bottom:.45rem}
+  .hero h1{margin:0}
+  main#app:has(>.card+.card){max-width:min(1400px,97vw);display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-top:10px;padding-bottom:16px}
+  main#app:has(>.card+.card)>.card{margin:0;padding:10px 18px}
+  main#app:has(>.card+.card) .scard{gap:.85rem}
+  main#app:has(>.card+.card) .scard img{width:4.5rem;height:4.5rem}
+}
+@media(min-width:1024px) and (max-width:1366px){
+  main#app:has(>.card+.card){grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</body></html>
